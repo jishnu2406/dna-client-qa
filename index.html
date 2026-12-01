@@ -64,10 +64,11 @@ button{font-family:inherit}
 #menuBtn{display:none}
 .mob{display:none}
 @media(max-width:1000px){.dsk{display:none}}
-.wrap{padding:0 max(24px,5vw) 0;max-width:1180px;width:100%}
+.wrap{padding:0 clamp(24px,4.5vw,120px);width:100%;max-width:none}
 section[data-step]{display:none;padding-top:56px}
 section[data-step].on{display:block;animation:fade .45s ease}
-section[data-step="0"]{padding-top:0}
+section[data-step="0"]{padding-top:0!important}
+@media(min-width:1001px){.cover{min-height:calc(100svh - 64px);padding-bottom:0}.cover>div{padding-top:24px}}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* chapter header */
 .ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end;padding-bottom:34px;border-bottom:1px solid var(--ink)}
@@ -137,10 +138,10 @@ textarea:focus{outline:0;border-color:var(--ink)}
 .btn[hidden]{display:none}
 .btn svg{width:18px;height:18px;flex:none}
 .link{all:unset;cursor:pointer;color:var(--ink);font-size:14px;border-bottom:1px solid var(--bronze);padding-bottom:1px}
-.nav{position:sticky;bottom:0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px max(24px,5vw) max(12px,env(safe-area-inset-bottom));margin-top:72px;z-index:12}
+.nav{position:sticky;bottom:0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px clamp(24px,4.5vw,120px) max(12px,env(safe-area-inset-bottom));margin-top:72px;z-index:12}
 .saved{flex:1;text-align:center;color:var(--mute);font-size:13px}
 /* cover */
-.cover{background:var(--noir);color:var(--bone);margin:0 calc(-1*max(24px,5vw));padding:clamp(40px,6vw,80px) max(24px,5vw) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;align-items:end}
+.cover{background:var(--noir);color:var(--bone);margin:0 calc(-1*clamp(24px,4.5vw,120px));padding:clamp(40px,6vw,110px) clamp(24px,4.5vw,120px) 0;align-items:center;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px}
 .cover h1{font:300 clamp(54px,8vw,108px)/.92 "Cormorant Garamond",serif;letter-spacing:-.02em}
 .cover .cap{color:#c9a77a}
 .cover p.lede{color:#cfc8bc;font-size:18px;max-width:46ch;margin:22px 0 30px}
@@ -309,6 +310,25 @@ dt.sub{grid-column:1/-1;color:var(--ink);border:0;padding:20px 0 2px;font:400 21
 .tcard .btn{min-height:44px;padding:0 18px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:14px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:70;max-width:calc(100% - 32px);font-size:15px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1600px){
+body{font-size:17px}
+.app{grid-template-columns:340px minmax(0,1fr)}
+.blk{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 80px;padding:52px 0}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bh2 h2{font-size:36px}
+.ch h1{font-size:clamp(56px,4.6vw,96px)}
+.ch .num{font-size:clamp(120px,9vw,190px)}
+.cover h1{font-size:clamp(96px,7.5vw,170px)}
+.cover p.lede{font-size:21px;max-width:48ch}
+.cover figure svg{max-height:62vh;width:100%}
+.sgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.beds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ctrs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.how h3{font-size:36px}
+.journey b{font-size:26px}
+.report{padding:64px clamp(48px,5vw,120px)}
+}
+@media(min-width:2200px){body{font-size:18px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.beds{grid-template-columns:repeat(4,minmax(0,1fr))}.chip{font-size:16px}.lb{font-size:14px}}
 @media(max-width:1100px){.blk{grid-template-columns:minmax(0,1fr);gap:22px}.cover{grid-template-columns:minmax(0,1fr)}.cover .acts{margin-bottom:10px}}
 @media(max-width:1000px){
 .app{grid-template-columns:minmax(0,1fr)}
