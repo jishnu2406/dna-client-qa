@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DNA Client Q&amp;A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE luxury, unhurried, editorial: a monograph from a design practice, not a web form
+   IDEA the architect's drawing set and monograph: noir title block, paper sheets, ink elevations with hatched shadows
+   PICTURE ink-and-wash elevations for every design language; a large sketch on the noir cover; live infographics (day rhythm, household, area check, plot)
+   COLOUR paper white, noir, warm bone, one bronze accent; straight corners everywhere
+   TYPE Cormorant Garamond display + Jost text
+   LAYOUT laptop: noir rail + editorial two-column chapters (title left, questions right); tablet/phone: top bar + chapter drawer, stacked, sticky bottom nav */
+:root{--paper:#faf8f4;--sheet:#fff;--ink:#141413;--mute:#6b6760;--line:#e2ddd4;--line2:#bdb6aa;--bronze:#8a6a44;--bronzeS:#f3ede4;--noir:#121211;--bone:#ece6dc;--boneM:#a8a196;--err:#a3271b;--glass:rgba(20,20,19,.06);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#121211;--sheet:#181816;--ink:#ece6dc;--mute:#a39e95;--line:#2c2a27;--line2:#4a4640;--bronze:#c9a77a;--bronzeS:#221d16;--noir:#0b0b0a;--err:#ff9184;--glass:rgba(236,230,220,.05);color-scheme:dark}}
+:root[data-theme=dark]{--paper:#121211;--sheet:#181816;--ink:#ece6dc;--mute:#a39e95;--line:#2c2a27;--line2:#4a4640;--bronze:#c9a77a;--bronzeS:#221d16;--noir:#0b0b0a;--err:#ff9184;--glass:rgba(236,230,220,.05);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0;border-radius:0!important}
+html,body{margin:0}
+html{scroll-padding-top:150px}
+body{background:var(--paper);color:var(--ink);font:300 16px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+b,strong{font-weight:500}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Garamond,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;margin:0}
+img{max-width:100%}
+button{font-family:inherit}
+.cap{font:500 13px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+/* rail */
+.rail{background:var(--noir);color:var(--bone);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:34px 0 26px;z-index:20;overflow:auto}
+.logo{padding:0 30px;display:block;color:var(--bone);text-decoration:none}
+.logo img{max-height:56px;max-width:200px;display:block}
+.wm b{display:block;font:500 38px/0.9 "Cormorant Garamond",serif;letter-spacing:.08em}
+.wm span{display:block;font:400 10.5px/1 Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:8px;color:var(--boneM)}
+.rail .doc{padding:22px 30px 0;color:var(--boneM)}
+.rail .doc span{display:block;font:italic 300 24px/1.1 "Cormorant Garamond",serif;color:var(--bone);letter-spacing:0;text-transform:none;margin-top:6px}
+.steps{list-style:none;margin:30px 0 0;padding:0;flex:1}
+.steps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px 1fr 16px;align-items:center;width:100%;padding:11px 30px;cursor:pointer;color:var(--boneM);font-size:15px;min-height:46px;border-left:2px solid transparent}
+.steps button:hover{color:var(--bone);background:rgba(255,255,255,.03)}
+.steps button:focus-visible{outline:1px solid #c9a77a;outline-offset:-4px}
+.steps .n{font:400 17px/1 "Cormorant Garamond",serif;color:#c9a77a}
+.steps button.cur{color:var(--bone);border-left-color:#c9a77a;background:rgba(255,255,255,.05);font-weight:400}
+.steps .tk{width:14px;height:14px;opacity:0}
+.steps .done .tk{opacity:1;color:#c9a77a}
+.rf{padding:0 30px;font-size:13px;color:var(--boneM)}
+.bar{height:1px;background:rgba(236,230,220,.18);margin-bottom:12px}
+.bar i{display:block;height:1px;background:#c9a77a;width:0;transition:width .5s}
+.rf .row{display:flex;justify-content:space-between;gap:10px}
+.offices{margin-top:18px;line-height:1.5}
+.offices em{font-style:normal;color:var(--bone)}
+.rbtn{all:unset;cursor:pointer;color:var(--bone);font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(236,230,220,.3);padding-bottom:2px;margin-top:14px;display:inline-block}
+.rbtn:hover{border-color:#c9a77a}
+/* top bar (main) */
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 max(24px,4vw);min-height:64px}
+.top .where{flex:1;color:var(--mute)}
+.top .where b{color:var(--ink);font-weight:500}
+.tb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:500 13px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border:1px solid transparent}
+.tb:hover{border-color:var(--line2)}
+.tb:focus-visible{outline:1px solid var(--bronze)}
+.tb svg{width:18px;height:18px}
+.tb[hidden]{display:none}
+#menuBtn{display:none}
+.mob{display:none}
+@media(max-width:1000px){.dsk{display:none}}
+.wrap{padding:0 max(24px,5vw) 0;max-width:1180px;width:100%}
+section[data-step]{display:none;padding-top:56px}
+section[data-step].on{display:block;animation:fade .45s ease}
+section[data-step="0"]{padding-top:0}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* chapter header */
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end;padding-bottom:34px;border-bottom:1px solid var(--ink)}
+.ch .num{font:300 clamp(84px,11vw,150px)/.8 "Cormorant Garamond",serif;color:var(--bronze);letter-spacing:-.04em}
+.ch h1{font-size:clamp(40px,5.4vw,66px);line-height:1;font-weight:300;text-wrap:balance}
+.ch .lede{margin:14px 0 0;color:var(--mute);font-size:17px;max-width:60ch}
+.ch .cap{color:var(--bronze);margin-bottom:12px}
+.sample{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--bronzeS);border-left:2px solid var(--bronze);padding:12px 16px;margin-top:22px;font-size:15px}
+.sample[hidden]{display:none}
+/* blocks */
+.blk{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px 56px;padding:42px 0;border-bottom:1px solid var(--line)}
+.blk[hidden],[data-show][hidden]{display:none}
+.bh2 h2{font-size:30px;line-height:1.1;font-weight:400}
+.bh2 .note{color:var(--mute);margin:10px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px}
+.full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:8px}
+.lb{font:500 13px/1.35 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.req{display:inline-block;width:5px;height:5px;background:var(--bronze);margin-left:7px;vertical-align:middle;position:relative;top:-2px}
+input,select,textarea{font:300 17px/1.4 Jost,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line2);padding:10px 0 11px;min-height:48px;width:100%;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 12px) 22px,calc(100% - 7px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+select option{color:#141413;background:#fff}
+textarea{border:1px solid var(--line2);padding:12px 14px;min-height:110px;resize:vertical;background:var(--sheet)}
+input:focus,select:focus{outline:0;border-bottom:1.5px solid var(--ink)}
+textarea:focus{outline:0;border-color:var(--ink)}
+::placeholder{color:var(--mute);opacity:.6}
+.hint{color:var(--mute);font-size:14px}
+.msg{color:var(--err);font-size:14px;display:none}
+.bad .msg{display:block}
+.bad input,.bad select,.bad textarea{border-color:var(--err)}
+.bad .chips{outline:1px dashed var(--err);outline-offset:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 15px/1.3 Jost,sans-serif;color:var(--ink);background:var(--sheet);border:1px solid var(--line2);padding:11px 16px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-align:left;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip:focus-visible,.btn:focus-visible,.pick:focus-visible,.tab:focus-visible,.link:focus-visible,.sq:focus-visible{outline:1px solid var(--bronze);outline-offset:3px}
+.chips.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.chips.big .chip{flex-direction:column;align-items:flex-start;padding:20px 20px 18px;gap:4px;min-height:110px;justify-content:flex-end}
+.chips.big .chip b{font:400 25px/1.05 "Cormorant Garamond",serif}
+.chips.big .chip small{font-size:13px;opacity:.75}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:8px}
+.tiles .chip{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:104px;padding:14px;font-size:14px}
+.tiles .chip svg{width:30px;height:30px}
+.sw{width:42px;height:14px;flex:none;border:1px solid rgba(128,128,128,.35)}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.spec>span{font-size:14px;color:var(--mute)}
+.spec>span:last-child{text-align:right}
+.spec .chips{flex-wrap:nowrap;gap:3px}
+.spec .chip{width:42px;height:42px;min-height:0;padding:0;justify-content:center;font-size:0;background:var(--line)}
+.spec .chip[aria-pressed=true]{background:var(--ink)}
+.spec .chip:hover{background:var(--line2)}
+.ck{display:flex;gap:14px;align-items:center;min-height:44px;cursor:pointer;font-size:16px}
+.ck input{width:20px;height:20px;min-height:0;flex:none;border:1px solid var(--ink);padding:0;background:var(--sheet);display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:var(--ink)}
+.ck input:checked::after{content:"";width:8px;height:8px;background:var(--paper)}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px}
+/* buttons */
+.btn{font:500 13px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:0 28px;min-height:54px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.btn:hover{background:var(--bronze);border-color:var(--bronze)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--bone);color:#121211;border-color:var(--bone)}
+.btn.light:hover{background:#c9a77a;border-color:#c9a77a}
+.btn.line{background:transparent;color:var(--bone);border-color:rgba(236,230,220,.5)}
+.btn.line:hover{border-color:var(--bone);background:rgba(255,255,255,.06)}
+.btn:disabled{opacity:.6;cursor:progress}
+.btn[hidden]{display:none}
+.btn svg{width:18px;height:18px;flex:none}
+.link{all:unset;cursor:pointer;color:var(--ink);font-size:14px;border-bottom:1px solid var(--bronze);padding-bottom:1px}
+.nav{position:sticky;bottom:0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px max(24px,5vw) max(12px,env(safe-area-inset-bottom));margin-top:72px;z-index:12}
+.saved{flex:1;text-align:center;color:var(--mute);font-size:13px}
+/* cover */
+.cover{background:var(--noir);color:var(--bone);margin:0 calc(-1*max(24px,5vw));padding:clamp(40px,6vw,80px) max(24px,5vw) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;align-items:end}
+.cover h1{font:300 clamp(54px,8vw,108px)/.92 "Cormorant Garamond",serif;letter-spacing:-.02em}
+.cover .cap{color:#c9a77a}
+.cover p.lede{color:#cfc8bc;font-size:18px;max-width:46ch;margin:22px 0 30px}
+.cover .acts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(40px,6vw,72px)}
+.cover figure{margin:0;color:var(--bone)}
+.cover figure svg{display:block;width:100%;height:auto}
+.cover figcaption{display:flex;justify-content:space-between;color:var(--boneM);font-size:13px;padding:8px 0 18px;border-top:1px solid rgba(236,230,220,.15)}
+.cover path,.cover rect,.cover circle,.cover polygon{stroke-dasharray:1600;stroke-dashoffset:1600;animation:dr 3.4s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.cover path,.cover rect,.cover circle,.cover polygon{animation:none;stroke-dasharray:none;stroke-dashoffset:0}section[data-step].on{animation:none}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.how>div{padding:40px 32px 40px 0;border-right:1px solid var(--line)}
+.how>div+div{padding-left:32px}
+.how>div:last-child{border-right:0}
+.how .serif{font-size:56px;line-height:1;color:var(--bronze);font-weight:300}
+.how h3{font-size:30px;margin:14px 0 6px}
+.how p{margin:0;color:var(--mute)}
+.how svg{width:36px;height:36px;float:right;color:var(--ink)}
+.journey{padding:48px 0;border-bottom:1px solid var(--line)}
+.journey ol{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.journey ol::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--line2)}
+.journey li{position:relative;padding:28px 16px 0 0}
+.journey li::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;background:var(--paper);border:1px solid var(--ink)}
+.journey li:first-child::before{background:var(--bronze);border-color:var(--bronze)}
+.journey b{display:block;font:400 22px/1.15 "Cormorant Garamond",serif}
+.journey span{color:var(--mute);font-size:14px}
+.welcome-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0;color:var(--mute);font-size:15px}
+/* styles */
+.shortlist{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);min-height:76px}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:0 0 0 0;font-size:15px}
+.pill i{font:normal 400 20px/1 "Cormorant Garamond",serif;width:38px;height:42px;display:grid;place-items:center;background:var(--bronze);color:#fff}
+.pill button{all:unset;width:40px;height:42px;display:grid;place-items:center;cursor:pointer;font-size:20px}
+.tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none;position:sticky;top:64px;background:var(--paper);z-index:6}
+.tabs::-webkit-scrollbar{display:none}
+.tab{all:unset;cursor:pointer;padding:16px 18px;font:500 13px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1.5px solid transparent;white-space:nowrap;flex:none}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.gh{font:400 28px/1.1 "Cormorant Garamond",serif;margin:34px 0 14px;display:flex;align-items:baseline;gap:14px}
+.gh small{font:400 13px Jost,sans-serif;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.sc{display:flex;flex-direction:column;background:var(--sheet);position:relative;border:1px solid var(--line)}
+.sc.sel{outline:1.5px solid var(--ink);outline-offset:-1.5px;z-index:1}
+.pick{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:0 0 16px;flex:1}
+.art{display:block;aspect-ratio:240/150;color:var(--ink);overflow:hidden;background:var(--sheet)}
+.art svg,.art img{width:100%;height:100%;display:block;object-fit:cover}
+.pick .sn{font:400 24px/1.1 "Cormorant Garamond",serif;padding:12px 18px 0}
+.pick .sd{font-size:14px;color:var(--mute);padding:0 18px;line-height:1.5}
+.pick .tg{font:500 12.5px/1.4 Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);padding:4px 18px 0}
+.rank{position:absolute;top:0;right:0;width:40px;height:40px;background:var(--ink);color:var(--paper);font:400 22px/1 "Cormorant Garamond",serif;display:none;place-items:center}
+.sc.sel .rank{display:grid}
+.sc .ref{font:500 12.5px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding:0 18px;border-top:1px solid var(--line);text-decoration:none;min-height:46px;display:flex;align-items:center;justify-content:space-between}
+.sc .ref:hover{color:var(--bronze)}
+/* infographics */
+.panel{background:var(--sheet);border:1px solid var(--line);padding:22px}
+.rec{border:1px solid var(--ink);padding:22px 24px;background:var(--sheet)}
+.rech{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;align-items:baseline}
+.rech b{font:400 26px "Cormorant Garamond",serif}
+.rech span{color:var(--mute);font-size:14px}
+.recl{list-style:none;padding:0;margin:18px 0 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.recl li{font-size:14px;padding:14px 12px 0 0;border-right:1px solid var(--line);padding-left:14px}
+.recl li:first-child{padding-left:0}
+.recl li:last-child{border-right:0}
+.recl b{display:block;font:300 52px/1 "Cormorant Garamond",serif;color:var(--bronze);margin-bottom:6px}
+.recl i{display:block;font-style:normal;color:var(--mute);font-size:13px}
+.ctrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ctr{background:var(--sheet);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.cl{font:500 13px/1.3 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.cl small{display:block;font:300 13px Jost,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute);margin-top:3px}
+.cb{display:flex;align-items:center;gap:0}
+.sq{width:44px;height:44px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;flex:none}
+.sq:hover{border-color:var(--ink)}
+.sq:disabled{opacity:.3;cursor:not-allowed}
+.cb output{font:300 34px/1 "Cormorant Garamond",serif;min-width:58px;text-align:center}
+.figs{display:flex;flex-wrap:wrap;gap:2px;min-height:30px;color:var(--ink)}
+.figs svg{width:22px;height:30px}
+.hh{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.hh .ctr{min-height:150px}
+.beds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bed,.mem{border:1px solid var(--line);padding:18px;background:var(--sheet)}
+.bhd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:end;margin-bottom:14px}
+.bhd b{grid-column:1/-1;font:400 24px/1 "Cormorant Garamond",serif}
+.bed .chips .chip{font-size:14px;padding:8px 12px;min-height:40px}
+.bed input{margin-top:10px;font-size:15px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mh b{font:400 24px "Cormorant Garamond",serif}
+.mems{display:grid;gap:12px}
+.mem .grid{margin-top:12px;gap:18px}
+.info{border-left:2px solid var(--bronze);padding:6px 0 6px 16px;font-size:15px;color:var(--ink)}
+.info:empty{display:none}
+.abar{display:flex;height:34px;margin:16px 0 10px;border:1px solid var(--ink)}
+.abar i{display:block;height:100%;border-right:1px solid var(--paper)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute)}
+.leg span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.leg i{width:12px;height:12px;display:inline-block;border:1px solid var(--ink)}
+.verdict{font:400 24px/1.2 "Cormorant Garamond",serif;margin-top:12px}
+.rhythm{margin-top:6px}
+.rbar{position:relative;height:46px;border:1px solid var(--ink);margin:18px 0 6px;background:var(--sheet)}
+.rbar i{position:absolute;top:0;bottom:0}
+.rbar .sl{background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 5px);opacity:.55}
+.rbar .hm{background:var(--bronze)}
+.rbar .aw{background:var(--line)}
+.rticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.rsum{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}
+.rsum div b{display:block;font:300 44px/1 "Cormorant Garamond",serif;color:var(--bronze)}
+.rsum div span{font-size:13px;color:var(--mute)}
+.plot{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+.plot svg{width:200px;height:200px;color:var(--ink)}
+/* review */
+.export{background:var(--noir);color:var(--bone);padding:clamp(28px,4vw,48px);margin-top:40px}
+.export h2{font:300 40px/1 "Cormorant Garamond",serif}
+.xsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(236,230,220,.15);margin-top:28px;border:1px solid rgba(236,230,220,.15)}
+.xsteps>div{background:var(--noir);padding:24px;display:flex;flex-direction:column;gap:14px}
+.xsteps .serif{font-size:48px;line-height:1;color:#c9a77a;font-weight:300}
+.xsteps p{margin:0;color:#cfc8bc;font-size:15px;flex:1}
+.xsteps .btn{width:100%}
+.alt{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:14px;color:var(--boneM)}
+.alt button{all:unset;cursor:pointer;color:var(--bone);border-bottom:1px solid rgba(236,230,220,.4)}
+.miss{border:1px solid var(--err);padding:18px 22px;margin-top:28px}
+.miss ul{margin:8px 0 0;padding-left:18px}
+.miss li{margin:6px 0}
+.report{margin-top:40px;background:var(--sheet);border:1px solid var(--line);padding:clamp(22px,5vw,56px)}
+.rp-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;border-bottom:1px solid var(--ink);padding-bottom:22px}
+.rp-head h2{font:300 48px/1 "Cormorant Garamond",serif}
+.rp-meta{text-align:right;color:var(--mute);font-size:14px}
+.rp-sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.rp-sty figure{margin:0}
+.rp-sty .art{border:1px solid var(--line)}
+.rp-sty figcaption{font:400 19px "Cormorant Garamond",serif;margin-top:6px}
+.rs{margin-top:34px;break-inside:avoid-page}
+.rsh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.rs h2{font-size:30px;font-weight:400}
+.rs h2 span{color:var(--bronze);margin-right:12px}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr)}
+dt,dd{padding:11px 0;border-bottom:1px solid var(--line);margin:0;font-size:15px}
+dt{color:var(--mute);padding-right:18px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding-top:14px}
+dd{white-space:pre-line;overflow-wrap:anywhere}
+dt.sub{grid-column:1/-1;color:var(--ink);border:0;padding:20px 0 2px;font:400 21px "Cormorant Garamond",serif;letter-spacing:0;text-transform:none}
+.sign{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-top:48px;font-size:13px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.sign div{border-top:1px solid var(--ink);padding-top:8px}
+.clear{margin-top:30px}
+/* help drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,10,10,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:41;transform:translateX(100%);transition:transform .3s cubic-bezier(.3,.7,.3,1);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--line)}
+.drawer .body{padding:26px;overflow:auto;flex:1}
+.drawer h2{font:300 40px/1 "Cormorant Garamond",serif;margin:8px 0 18px}
+.drawer ol{padding:0;margin:0;list-style:none;counter-reset:t}
+.drawer li{counter-increment:t;padding:14px 0 14px 44px;border-top:1px solid var(--line);position:relative}
+.drawer li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:12px;font:400 22px "Cormorant Garamond",serif;color:var(--bronze)}
+.drawer .why{background:var(--bronzeS);padding:16px 18px;margin-top:22px;font-size:15px}
+.drawer .acts{display:flex;flex-direction:column;gap:10px;padding:18px 26px;border-top:1px solid var(--line)}
+.mnav{list-style:none;padding:0;margin:0}
+.mnav button{all:unset;box-sizing:border-box;display:flex;gap:16px;align-items:baseline;width:100%;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;font-size:17px}
+.mnav .n{font:400 22px "Cormorant Garamond",serif;color:var(--bronze);width:30px}
+.mnav .cur{font-weight:500}
+/* tour */
+.tour{position:fixed;inset:0;z-index:60;pointer-events:none}
+.tour[hidden]{display:none}
+.hole{position:fixed;box-shadow:0 0 0 200vmax rgba(12,12,11,.66);outline:1px solid #c9a77a;outline-offset:4px;transition:all .35s cubic-bezier(.3,.7,.3,1);pointer-events:none}
+.tcard{position:fixed;width:min(360px,calc(100vw - 32px));background:var(--paper);color:var(--ink);padding:24px 24px 18px;pointer-events:auto;transition:top .35s,left .35s;border-top:2px solid var(--bronze)}
+.tcard .cap{color:var(--bronze)}
+.tcard h3{font:400 30px/1.05 "Cormorant Garamond",serif;margin:8px 0 8px}
+.tcard p{margin:0;color:var(--mute);font-size:15px}
+.tcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.tcard .btn{min-height:44px;padding:0 18px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:14px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:70;max-width:calc(100% - 32px);font-size:15px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){.blk{grid-template-columns:minmax(0,1fr);gap:22px}.cover{grid-template-columns:minmax(0,1fr)}.cover .acts{margin-bottom:10px}}
+@media(max-width:1000px){
+.app{grid-template-columns:minmax(0,1fr)}
+.rail{display:none}
+#menuBtn{display:inline-flex}
+.mob{display:block}
+.top{padding:0 max(16px,env(safe-area-inset-left))}
+.top .where .wm b{font-size:24px}
+.tabs{top:64px}
+.journey ol{grid-template-columns:minmax(0,1fr);gap:0}
+.journey ol::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}
+.journey li{padding:0 0 22px 36px}
+}
+@media(max-width:700px){
+.wrap{padding:0 16px}
+.cover{margin:0 -16px;padding:36px 16px 0}
+section[data-step]{padding-top:32px}
+.ch{grid-template-columns:minmax(0,1fr);gap:4px}
+.ch .num{font-size:72px}
+.grid,.beds{grid-template-columns:minmax(0,1fr)}
+.how{grid-template-columns:minmax(0,1fr)}
+.how>div,.how>div+div{padding:26px 0;border-right:0;border-bottom:1px solid var(--line)}
+.ctrs,.recl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.recl li:nth-child(2){border-right:0}.recl li:nth-child(3){padding-left:0}
+.xsteps{grid-template-columns:minmax(0,1fr)}
+.nav{padding:10px 16px max(10px,env(safe-area-inset-bottom))}
+.nav .saved{display:none}
+.nav .btn{flex:1;padding:0 14px}
+dl{grid-template-columns:minmax(0,1fr)}
+dt{border:0;padding-bottom:0}
+.rp-meta{text-align:left}
+.rp-sty{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rp-sty figcaption{font-size:15px}
+.sign{grid-template-columns:minmax(0,1fr)}
+.tb .tl{display:none}
+.tb{padding:0 10px}
+.plot{grid-template-columns:minmax(0,1fr)}
+.spec{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.spec .chips{grid-column:1/-1;grid-row:2}
+.spec .chip{flex:1;width:auto}
+.tcard{left:16px!important;right:16px;bottom:16px;top:auto!important;width:auto}
+}
+@media print{
+@page{margin:14mm}
+body{background:#fff;color:#111}
+.rail,.top,.nav,.export,.miss,.clear,section[data-step]:not([data-step="8"]),section[data-step="8"]>.ch,.link,.toast,.tour,.drawer,.scrim{display:none!important}
+.app{display:block}
+section[data-step="8"]{display:block!important;padding:0}
+.report{border:0;padding:0;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail" aria-label="Chapters">
+    <a class="logo" id="logoRail" href="#" aria-label="Back to welcome"></a>
+    <div class="doc cap">Client<span>Q&amp;A</span></div>
+    <ol class="steps" id="stepList"></ol>
+    <div class="rf">
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="row"><span id="progTxt">0% complete</span><span id="refTxt"></span></div>
+      <button type="button" class="rbtn" data-act="tour">Take the tour</button>
+      <div class="offices">Studios<br><em>Bengaluru · Kochi · Gurugram</em></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top" id="top">
+      <button type="button" class="tb" id="menuBtn" aria-label="Chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="where" id="where"></div>
+      <button type="button" class="tb" id="fillBtn" data-act="fill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20l9-9M14 4l1.2 2.8L18 8l-2.8 1.2L14 12l-1.2-2.8L10 8l2.8-1.2zM19 13l.6 1.4L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6z"/></svg><span class="tl">Autofill</span></button>
+      <button type="button" class="tb" id="helpBtn" data-act="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="3.5" width="17" height="17"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7M12 17h.01"/></svg><span class="tl">Help</span></button>
+    </div>
+    <div class="wrap"><form id="form" novalidate autocomplete="on" onsubmit="return false"><div id="stage"><p style="padding:60px 0">Loading…</p></div></form></div>
+    <div class="nav" id="nav">
+      <button type="button" id="back" class="btn ghost">Back</button>
+      <span id="saved" class="saved"></span>
+      <button type="button" id="next" class="btn">Begin</button>
+    </div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Help"><header><span class="cap" id="dTitle">Help</span><button type="button" class="tb" data-act="close" aria-label="Close">Close ✕</button></header><div class="body" id="dBody"></div><div class="acts" id="dActs"></div></aside>
+<div class="tour" id="tour" hidden><div class="hole" id="hole"></div><div class="tcard" id="tcard" role="dialog" aria-live="polite"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const CONFIG={
+  studio:'DNA Architects + Partners',
+  offices:'Bengaluru · Kochi · Gurugram',
+  logo:'',        /* paste the logo as a data:image/png;base64,… URL (light version for the dark rail) */
+  logoDark:'',    /* optional dark version of the logo for light backgrounds and the PDF */
+  whatsapp:'',    /* studio WhatsApp: digits with country code, e.g. 919845012345. Empty = client picks the contact */
+  email:'',
+  images:{}       /* optional style photos: id -> URL (shows when the HTML file is opened directly) */
+};
+const KEY='dna-qa-v2';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Math.round(n).toLocaleString('en-IN');
+const empty=v=>v==null||v===''||v===false||(Array.isArray(v)&&!v.length);
+const FRESH=()=>({step:0,f:{},sty:[],c:{bed:3,kit:2,liv:2,din:1,cmn:1,car:2},beds:[],mem:[],ref:'',done:[],smp:[],toured:false,xtoured:false});
+let S=FRESH();
+const UI={reg:'South India'};
+const SHOW={};
+const standalone=(()=>{try{return window.top===window.self}catch(e){return false}})();
+const wm=()=>CONFIG.logo?`<img src="${esc(CONFIG.logo)}" alt="${esc(CONFIG.studio)}">`:`<span class="wm"><b>DNA</b><span>Architects + Partners</span></span>`;
+
+/* ---------- icons ---------- */
+const IC={
+ cook:'<path d="M4 11h16M5 11v6.5A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V11M9 8c0-1.5 1-1.5 1-3M13 8c0-1.5 1-1.5 1-3M2 11h2M20 11h2"/>',
+ host:'<path d="M3 11h18M6 11v9M18 11v9"/><circle cx="7" cy="6" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="6" r="1.6"/>',
+ read:'<path d="M3 5h6a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h7z"/>',
+ garden:'<path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 8-8 7zM12 15c0-3-2-5-6-5 0 4 2 6 6 5zM6 21h12"/>',
+ yoga:'<circle cx="12" cy="5" r="2"/><path d="M12 7v6M6 11l6 2 6-2M5 19c2-3 5-3 7-3s5 0 7 3"/>',
+ music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+ movie:'<rect x="3" y="5" width="18" height="12"/><path d="M8 21h8M12 17v4M10 8.5l4.5 2.5-4.5 2.5z"/>',
+ pray:'<path d="M4 14c2 4.5 14 4.5 16 0zM12 14v-3M12 11c-1.6-1.6-1.6-3.4 0-6 1.6 2.6 1.6 4.4 0 6z"/>',
+ work:'<rect x="5" y="5" width="14" height="10"/><path d="M3 19h18l-2-4H5z"/>',
+ kids:'<rect x="4" y="12" width="7" height="7"/><rect x="13" y="12" width="7" height="7"/><rect x="8.5" y="5" width="7" height="7"/>',
+ pets:'<circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M12 12c-3 0-5 3-5 5 0 2 2 2 5 1 3 1 5 1 5-1 0-2-2-5-5-5z"/>',
+ art:'<path d="M5 21l4-12h6l4 12M9 9V3h6v6M7 15h10"/>',
+ fit:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+ travel:'<rect x="4" y="8" width="16" height="11"/><path d="M9 8V5h6v3M9 12v3M15 12v3"/>',
+ adult:'<circle cx="12" cy="6" r="2.6"/><path d="M7.5 22v-9a4.5 4.5 0 0 1 9 0v9"/>',
+ child:'<circle cx="12" cy="10" r="2.2"/><path d="M8.5 22v-6a3.5 3.5 0 0 1 7 0v6"/>',
+ elder:'<circle cx="11" cy="6" r="2.6"/><path d="M6.5 22v-9a4.5 4.5 0 0 1 9 0v9M18.5 12v10M18.5 12h-2"/>',
+ staff:'<circle cx="12" cy="6" r="2.6"/><path d="M7.5 22v-9a4.5 4.5 0 0 1 9 0v9M10 13h4v5h-4z"/>',
+ answer:'<rect x="4" y="3" width="16" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ pdf:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 13h6M12 10v7"/>',
+ share:'<path d="M4 20l1.5-4.3A8 8 0 1 1 8.3 18.5z"/><path d="M9 8.8c.3 2.8 2.4 5 5.2 5.3l1.1-1.4-1.8-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-1.8z"/>'
+};
+const ico=(k,cls='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" class="${cls}" aria-hidden="true">${IC[k]}</svg>`;
+
+/* ---------- field helpers ---------- */
+const T=(k,l,o={})=>({k,l,t:'text',...o}), E=(k,l,o={})=>({k,l,t:'email',...o}), P=(k,l,o={})=>({k,l,t:'tel',...o}),
+U=(k,l,o={})=>({k,l,t:'url',...o}), N=(k,l,o={})=>({k,l,t:'number',...o}), A=(k,l,o={})=>({k,l,t:'textarea',...o}),
+C=(k,l,opts,o={})=>({k,l,t:'chips',opts,...o}), M=(k,l,opts,o={})=>({k,l,t:'chips',multi:1,opts,...o}),
+SP=(k,l,a,b)=>({k,l,t:'spec',a,b}), AR=(k,l,o={})=>({k,l,t:'area',...o}), K=(k,l,o={})=>({k,l,t:'check',...o}), X=(k,o={})=>({k,t:'custom',l:o.l||'',...o}),
+SEL=(k,l,opts,o={})=>({k,l,t:'select',opts,...o}), IT=(k,l,opts,o={})=>({k,l,t:'icons',opts,multi:1,...o}), CN=(k,l,icon,o={})=>({k,l,t:'count',icon,...o}), RK=(k,l,opts,o={})=>({k,l,t:'rank',opts,...o});
+const isRes=()=>(S.f.ptype||'Residential')==='Residential';
+const UNITS={'sq.ft':1,'cents':435.6,'sq.m':10.7639,'acres':43560,'grounds':2400,'guntha':1089,'marla':272.25,'hectares':107639};
+const areaSqft=()=>(+S.f.area||0)*(UNITS[S.f.area_u]||1);
+const FLO=['Ground only','G + 1','G + 2','G + 3','Above G + 3'];
+const PM=['Recommended base (add more as needed)','Fully custom'];
+const PAL={'Earthy & warm':'linear-gradient(90deg,#8b4a2b 0 33%,#c89a6a 33% 66%,#ecdcc4 66%)','White & light':'linear-gradient(90deg,#fff 0 33%,#ece8e0 33% 66%,#c9c3b8 66%)','Monochrome':'linear-gradient(90deg,#151515 0 33%,#7d7d7d 33% 66%,#e6e6e6 66%)','Natural material tones':'linear-gradient(90deg,#6b4f36 0 33%,#9c9a8c 33% 66%,#d8cbb5 66%)','Deep & dramatic':'linear-gradient(90deg,#1c1f1d 0 33%,#3b4a43 33% 66%,#8a6a44 66%)'};
+const PTYPES=[['Residential','Homes, villas, farmhouses'],['Commercial','Offices, showrooms, mixed-use'],['Hospitality','Resorts, hotels, cafés'],['Studios & workspaces','Creative and wellness studios'],['Boutiques & retail','Fashion, jewellery, concept stores'],['Institutional & cultural','Schools, temples, halls']];
+const SUB={
+ 'Residential':['Independent house / villa','Farmhouse','Weekend / holiday home','Row house / townhouse','Apartment interiors','Multi-generation family home','Ancestral home restoration'],
+ 'Commercial':['Office building','Corporate office interiors','Showroom','Mixed-use building','Shopping complex','Clinic / healthcare'],
+ 'Hospitality':['Resort','Boutique hotel','Homestay','Restaurant / café','Wellness retreat'],
+ 'Studios & workspaces':['Design / architecture studio','Photography / film studio','Co-working space','Dance / yoga / fitness studio','Music / recording studio','Salon / spa'],
+ 'Boutiques & retail':['Fashion boutique','Bridal store','Jewellery store','Concept / lifestyle store','Furniture & décor showroom'],
+ 'Institutional & cultural':['School / college','Temple / place of worship','Community hall','Library / cultural centre','Hostel']};
+const COMP={
+ 'Commercial':{sp:['Reception & waiting','Open workstations','Private cabins','Conference room','Meeting / huddle rooms','Pantry / cafeteria','Server / IT room','Display / showroom floor','Storage','Rentable units','Retail frontage','Rooftop amenity'],n:[['Workstations','n_ws'],['Private cabins','n_cab'],['Parking spaces','n_pk']]},
+ 'Hospitality':{sp:['Lobby & reception','Restaurant','Bar / lounge','Swimming pool','Spa & wellness','Banquet / event lawn','Commercial kitchen','Staff quarters','Kids’ zone','Back-of-house & laundry'],n:[['Rooms / keys','n_keys'],['Restaurant covers','n_cov'],['Parking spaces','n_pk']]},
+ 'Studios & workspaces':{sp:['Main studio floor','Client lounge','Workstations','Material / sample library','Shoot floor / cyclorama','Edit / sound suite','Green room / make-up','Workshop / model-making','Pantry','Storage'],n:[['People working daily','n_staff'],['Meeting rooms','n_mtg']]},
+ 'Boutiques & retail':{sp:['Shopfront & display windows','Display floor','Trial rooms','Cash & wrap counter','Stock room','Tailoring / alteration','Client lounge','VIP / bridal room','Café corner','Signage & façade branding'],n:[['Trial rooms','n_trial'],['Staff on the floor','n_staff']]},
+ 'Institutional & cultural':{sp:['Classrooms / halls','Auditorium','Library','Admin offices','Prayer hall / sanctum','Dining hall','Dormitory','Play / open ground','Exhibition space','Toilets & services'],n:[['Daily users','n_users'],['Main hall capacity','n_hall']]}};
+const comFields=()=>{const c=COMP[S.f.ptype];return c?[M('c_sp','Spaces you need',c.sp),...c.n.map(([l,k])=>N(k,l)),A('c_other','Other requirements')]:[]};
+const RP=[
+ C('k_type','Kitchen arrangement',['Modern open kitchen','Semi-open (glass partition)','Closed kitchen','Open show kitchen + closed work kitchen']),
+ M('sp_arr','Arrival',['Gate & security cabin','Car porch','Sit-out / poomukham','Verandah','Entrance foyer','Shoe & coat store']),
+ M('sp_liv','Living',['Formal living','Family / informal living','Upper-floor lounge','Double-height living','Home theatre / media room','Bar / entertainment lounge']),
+ M('sp_din','Dining',['Dining within living (open)','Separate formal dining','Kitchen + dining together','Kitchen + living together','Breakfast counter / island','Outdoor dining']),
+ SEL('seats','Dining seats',['','4','6','8','10','12+']),
+ M('sp_kit','Kitchen support',['Work / wet kitchen','Pantry & store','Utility & wash area','Wood-fire kitchen','Fridge & appliance zone']),
+ M('appl','Appliances to plan for',['Hob & chimney','Built-in oven','Microwave','Dishwasher','Double-door fridge','Water purifier','Coffee station','Wine fridge']),
+ M('sp_well','Wellbeing & leisure',['Pooja / prayer room','Central courtyard (nadumuttam)','Home office / study','Library / reading nook','Gym','Yoga / meditation','Swimming pool','Music / hobby room','Kids’ play area','Guest suite']),
+ M('sp_serv','Service',['Powder room','Staff room with toilet','Driver’s room','Laundry','Store room','Lift','Inverter / generator room']),
+ M('storage','Storage',['Full-height wardrobes','Walk-in closets','Loft storage','Linen & luggage store','Display for art / collections']),
+ M('sp_out','Outdoors',['Landscaped garden','Lawn','Kitchen garden','Terrace garden','Water body / pond','Outdoor deck / BBQ','Pet area','Well / borewell']),
+ T('vehicles','Vehicles to park',{full:1,ph:'e.g. 2 cars (1 SUV), 2 two-wheelers, EV charger'}),
+ A('sp_other','Other spaces you have in mind')];
+const PMODE=C('pmode','How would you like to plan the rooms?',PM);
+const CT=[['bed','Bedrooms'],['kit','Kitchens','Main + work kitchen = 2'],['liv','Living rooms','Formal + family = 2'],['din','Dining / hall'],['cmn','Common toilets'],['car','Car parking']];
+const USES=['Master bedroom','Parents','Children','Guest','Elders (ground floor)','Other'];
+const FLRS=['Ground','First','Second','Third','Any'];
+const BOPT=['Attached bathroom','Walk-in dressing','Balcony','Private courtyard','Suite with sitting lounge','Study desk','Twin / bunk beds'];
+const ACTS=[['cook','Cooking'],['host','Hosting'],['read','Reading'],['garden','Gardening'],['yoga','Yoga & calm'],['fit','Fitness'],['music','Music'],['movie','Movies & TV'],['pray','Prayer'],['work','Working'],['kids','Kids’ play'],['pets','Pets'],['art','Art & craft'],['travel','Travel often']];
+const PRI=['Natural light','Privacy','Views & greenery','Low maintenance','Budget control','Luxury finishes','Sustainability','Vastu','Space to entertain','Resale value','Security','Future flexibility'];
+const times=(a,b)=>{const o=[];for(let m=a*60;m<=b*60;m+=30)o.push(`${Math.floor(m/60)%24}:${m%60?'30':'00'}`);return o};
+const TW=['',...times(4,10)],TL=['','Home all day',...times(6,12)],TB=['',...times(12,23)],TSL=['',...times(20,25)];
+
+const STEPS=[
+{id:'start',nav:'Welcome'},
+{id:'client',nav:'Client & site',title:'Client & site',lede:'Who we are designing for, and the ground we will build on.',blocks:[
+ {h:'You',note:'How to reach you, and who else is involved.',fields:[T('name','Full name',{req:1,ac:'name'}),T('co','Co-owner / spouse'),E('email','Email',{req:1,ac:'email'}),P('mobile','Mobile',{req:1,ac:'tel',ph:'+91 98450 12345'}),P('wa','WhatsApp (if different)'),T('prof','Profession'),A('addr','Current address',{req:1}),C('base','Where are you based now?',['In India','Abroad (NRI)'],{req:1})]},
+ {h:'Local representative',note:'Since you live abroad, who in India can visit the site, meet officials and decide on your behalf?',show:()=>S.f.base==='Abroad (NRI)',fields:[T('lr_name','Name',{req:1}),T('lr_rel','Relationship to you'),P('lr_mob','Mobile',{req:1}),E('lr_email','Email'),A('lr_addr','Address')]},
+ {h:'The site',note:'Size, access and what surrounds it tell us what the rules allow, and where the light comes from.',fields:[A('site','Site address / location',{req:1}),T('town','Village / town & district'),T('state','State',{req:1}),U('maps','Google Maps pin',{full:1,ph:'https://maps.app.goo.gl/…',hint:'Long-press your plot in Google Maps to drop a pin, tap Share, copy the link and paste it here.'}),AR('area','Total site area',{req:1}),T('dims','Plot dimensions',{ph:'e.g. 60 ft × 87 ft'}),M('road','Road access on',['North','East','South','West']),T('roadw','Road width',{ph:'e.g. 30 ft'}),X('plot'),C('topo','Terrain',['Flat','Gentle slope','Steep slope','Below road level','Above road level']),M('onsite','On the site today',['Empty plot','Building to demolish','Building to retain / renovate','Trees to keep','Well / borewell','Water body nearby','Low-lying / flood-prone']),M('around','Around the site',['Houses','Apartments','Commercial','Vacant land','Paddy / farmland','Water body','Main road / traffic']),A('v_good','Views to capture',{ph:'e.g. paddy fields to the east, a mango tree on the north edge'}),A('v_bad','Views, noise or neighbours to screen'),M('util','Utilities available',['Electricity','Municipal water','Borewell / well','Sewage line','Gas line']),M('docs','Documents you have',['Title deed / sale deed','Survey sketch','Khata / tax receipt','Topographic survey','Soil test report','Existing drawings'])]}]},
+{id:'project',nav:'Project',title:'The project',lede:'The kind of place you need decides every question that follows.',blocks:[
+ {h:'What we are designing',fields:[C('ptype','Project type',PTYPES,{req:1,cards:1}),C('psub','More specifically',()=>SUB[S.f.ptype]||[],{req:1,show:()=>!!S.f.ptype}),C('work','Nature of work',['New construction','Renovation / remodel','Extension / additional floor','Interiors only','Landscape only'],{req:1}),C('stage','Where are you right now?',['Exploring ideas','Land purchased','Ready to start design','Approvals in progress','Construction already started'],{req:1}),T('pname','A working name for the project',{full:1,ph:'e.g. The Courtyard House'})]},
+ {h:'Your intent',note:'The why behind the project shapes it as much as the what.',fields:[A('why','Why now? What is prompting this project?'),C('stay','How long will you use this place?',['Forever home','10+ years','5–10 years','Investment / rental']),C('prior','Have you worked with an architect before?',['Yes','No']),A('prior_n','What went well, and what did not?',{show:()=>S.f.prior==='Yes'})]},
+ {h:'Scope of services',note:'Everything you would like us to take on, so our proposal covers it.',fields:[M('scope','Services',['Architecture','Interior design','Landscape design','Structural & MEP engineering','Permit drawings & approvals','Site supervision','Turnkey / project management','3D visualisation & walkthrough'])]}]},
+{id:'style',nav:'Design language',title:'Design language',lede:'Shortlist up to three languages that feel like you. Tap “See real examples” to open photographs of each.',blocks:[
+ {h:'The languages',note:'Regional traditions, contemporary approaches and architectural movements. Mixing is welcome.',fields:[X('styles',{l:'Design style shortlist'}),K('sty_unsure','Not sure yet: help me discover my style')]},
+ {h:'Character',note:'How the building should meet the street and the sky.',fields:[C('facade','The façade should feel',['Understated & calm','Warm & welcoming','Grand & formal','A bold statement']),C('roof','Roof',['Sloped tiled roof','Flat roof','Mix of sloped & flat','Green / landscaped roof','Let the architect decide']),M('mats','Materials you are drawn to',['Exposed brick','Laterite','Natural stone','Timber','Exposed concrete','Glass & steel','Lime / plaster finish','Terracotta jaali','Clay roof tiles','Metal cladding']),C('palette','Colour palette',Object.keys(PAL),{sw:PAL}),C('open','Openings',['Large glass walls','Balanced windows','Small, shaded openings','Private to the street, open to a courtyard']),A('refs','Reference links',{ph:'Pinterest boards, Instagram posts, websites',hint:'One per line.'}),A('avoid','Anything you dislike or want to avoid')]}]},
+{id:'spaces',nav:'Spaces & area',title:'Spaces & area',lede:'How big, how tall and which rooms. We test all of it together at concept stage.',blocks:[
+ {h:'Area & levels',note:'Built-up area is the total covered floor area of every floor.',fields:[N('bua','Proposed built-up area (sq.ft)',{req:()=>!S.f.bua_adv,ph:'e.g. 2,800'}),C('floors','Number of floors',FLO,{req:1}),K('bua_adv','Not sure: advise me based on my site and budget'),X('buaInfo'),M('levels','Also consider',['Basement','Stilt / podium parking','Usable terrace','Mezzanine','Lift'])]},
+ {h:'Rooms',note:'From 1,500 sq.ft, every home starts with our base. Add to it freely.',show:isRes,fields:[X('resprog')]},
+ {h:'Spaces you need',show:()=>!isRes(),fields:[X('comprog')]}]},
+{id:'life',nav:'Lifestyle',title:()=>isRes()?'A day in your life':'Your business & its people',lede:()=>isRes()?'The way you live shapes a home more than any style. Only the homeowner part is required.':'How the place works every day shapes its plan more than any style.',blocks:[
+ {h:'Your household',note:'Everyone who will live here.',show:isRes,fields:[X('household'),T('kids','Children and their ages'),C('guests','Overnight guests',['Rarely','A few times a year','Monthly','Very often'])]},
+ {h:'Daily rhythm',note:'Required. A weekday for the homeowner, from waking up to lights out.',show:isRes,fields:[SEL('r_wake','You wake at',TW,{req:1}),SEL('r_leave','You leave home at',TL),SEL('r_back','You are back by',TB,{show:()=>S.f.r_leave&&S.f.r_leave!=='Home all day'}),SEL('r_sleep','Lights out at',TSL,{req:1}),X('rhythm'),A('o_day','Walk us through that day at home',{req:1,ph:'Where you have tea, where you work, where the family gathers, what happens in the evening.'})]},
+ {h:'At home you love',note:'Tap everything that is part of your life.',show:isRes,fields:[IT('acts','Activities',ACTS),C('o_cook','Cooking at home',['Daily, elaborate Indian cooking','Daily, light cooking','Occasionally','Mostly staff cooks'],{req:1}),C('o_ent','How often do you host?',['Rarely','Small gatherings monthly','Large gatherings often','Festivals & family functions'],{req:1}),C('o_pray','Prayer & rituals',['Daily pooja / prayer','Festivals only','Not important']),C('o_wfh','Work from home',['Never','Sometimes','Most days']),T('o_hobby','Hobbies & collections to make room for',{full:1})]},
+ {h:'Your temperament',note:'Where you sit between each pair.',show:isRes,fields:[SP('o_priv','Privacy','Open & social','Private & secluded'),SP('o_light','Light','Bright & airy','Soft & moody'),SP('o_clim','Comfort','Natural breeze','Air-conditioned'),SP('o_plan','Plan','Open-plan','Defined rooms'),SP('o_scale','Scale','Cosy & intimate','Grand & generous'),SP('o_maint','Upkeep','Low maintenance','Happy to maintain')]},
+ {h:'What matters most',note:'Pick your top three, in order.',show:isRes,fields:[RK('prio','Priorities',PRI)]},
+ {h:'Family members',note:'Optional. Add anyone whose routine or needs we should design for.',show:isRes,fields:[X('members_l')]},
+ {h:'Looking ahead',show:isRes,fields:[M('future','In the next ten years',['Family may grow','Parents may move in','Age-friendly / step-free design','Space to add a floor later','Rental portion / income unit','Home office later'])]},
+ {h:'Your business',show:()=>!isRes(),fields:[T('b_name','Business / brand name',{req:1}),T('b_users','People using the space daily',{req:1,ph:'Staff + visitors'}),A('b_what','What do you do, and who are your customers?',{req:1}),T('b_hours','Operating hours'),T('b_brand','Three words for your brand'),A('b_exp','What should a customer feel when they walk in?'),A('b_ops','Special operational needs',{ph:'Machinery, deliveries, security, licences, kitchen equipment…'}),RK('prio','Priorities',PRI)]}]},
+{id:'detail',nav:'Detailing',title:'Interiors & detailing',lede:'Finishes, systems and a few questions we ask every client.',blocks:[
+ {h:'Interiors',fields:[M('int','Interior mood',['Minimal & calm','Warm contemporary','Traditional / heritage','Luxury classic','Japandi','Tropical resort','Industrial','Eclectic & collected']),C('kshape','Kitchen layout',['L-shape','U-shape','Parallel','Island','Single wall','Let the architect decide']),M('kfin','Kitchen finishes',['Matte laminate','High-gloss acrylic','Wood veneer','PU lacquer','Quartz / granite counters','Open shelving']),M('floor','Flooring',['Italian marble','Granite','Large vitrified tiles','Engineered wood','Athangudi tiles','Kota / Jaisalmer stone','Red oxide','Terrazzo','Polished concrete']),C('ceil','Ceilings',['Plain & minimal','Exposed wood / rafters','Exposed concrete','False ceiling with cove lighting','Double-height moments']),C('lightm','Lighting mood',['Warm & ambient','Bright & functional','Layered & dramatic']),C('joinery','Doors & windows',['Teak / hardwood','Engineered wood','Aluminium (slim profile)','uPVC','Steel','Let the architect decide']),C('furn','Furniture',['Mostly custom-made','Mix of custom & bought','Reuse what we own'])]},
+ {h:'Systems',fields:[C('vastu','Vastu',['Strictly follow','Broadly follow','Not required'],{req:1}),C('access','Accessibility',['Not needed','Step-free ground floor','Fully wheelchair-accessible']),M('tech','Technology',['Smart home automation','CCTV & video door phone','Home theatre audio','Central AC / VRF','Split AC provision','EV charging','Heat-pump water heating','Lift']),M('green','Sustainability',['Solar PV','Rainwater harvesting','Greywater recycling','Passive cooling & cross-ventilation','Local / low-carbon materials','Composting / biogas']),C('land','Landscape style',['Lush & tropical','Manicured & formal','Native / low-water','Productive (fruit & vegetables)'])]},
+ {h:'From your architect',note:'There are no wrong answers. Short is fine.',fields:[T('q_feel','Three words for how this place should feel',{full:1}),A('q_arrive','What should someone feel when they first walk in?'),T('q_most','Which space will you spend the most time in?',{full:1}),A('q_mem','A place that has stayed with you (a home, a hotel, a temple) and why'),A('q_now','What do you love and dislike about where you live or work now?'),A('q_never','Anything you never want in this project?')]}]},
+{id:'budget',nav:'Budget & timeline',title:'Budget & timeline',lede:'An honest range lets us design the right building the first time.',blocks:[
+ {h:'Budget',fields:[C('budget','Overall project budget',['Under ₹50 lakh','₹50 lakh – 1 crore','₹1 – 2 crore','₹2 – 5 crore','Above ₹5 crore','Not decided yet'],{req:1}),M('binc','The budget includes',['Construction','Interiors','Landscape','Loose furniture','Approvals & fees']),M('spend','Happy to spend more on',['Structure & quality','Façade','Kitchen','Bathrooms','Flooring','Windows & glazing','Landscape','Technology']),C('fund','Funding',['Self-funded','Home / business loan','Mix of both'])]},
+ {h:'Timeline',fields:[C('start','When would you like construction to start?',['Within 3 months','3 – 6 months','6 – 12 months','More than a year'],{req:1}),T('movein','Target move-in / opening'),C('permit','Building permit',['Not applied yet','In progress','Already approved','Need your help'])]},
+ {h:'Working together',fields:[T('decide','Who makes the final design decisions?'),T('ctime','Best time to reach you'),M('comm','Best way to reach you',['WhatsApp','Phone call','Email','Video call','In-person meetings']),C('office','Nearest studio for meetings',['Bengaluru','Kochi','Gurugram','Online is fine']),C('source','How did you hear about us?',['Referral','Instagram','Website','Saw a project of ours','Other']),A('notes','Anything else we should know?')]}]},
+{id:'review',nav:'Review & send',title:'Review & send',lede:'Check your answers, then export the PDF and share it with us on WhatsApp.'}];
+const FIELDS={};
+STEPS.forEach(s=>(s.blocks||[]).forEach(b=>b.fields.forEach(f=>FIELDS[f.k]=f)));
+const val=v=>typeof v==='function'?v():v;
+const isReq=f=>typeof f.req==='function'?f.req():!!f.req;
+
+/* ---------- design languages ---------- */
+const STY=[
+['k-nalu','South India','Kerala','Traditional Nalukettu','Four wings around an open nadumuttam, steep tiled roofs, carved timber pillars and a welcoming poomukham.','Courtyard · Teak · Clay tiles',{roof:'kerala',tier:1,fl:2,w:132,cols:1,win:'tall',e:['palmL','palmR','person']}],
+['k-colo','South India','Kerala','Kerala Colonial','Travancore and Fort Kochi grace: arched verandahs, lime-plastered walls, moulded cornices and red-oxide floors.','Arches · Lime · Red oxide',{roof:'hip',fl:2,w:142,arcade:1,win:'arch',balc:1,e:['treeL','shrub','person']}],
+['k-cont','South India','Kerala','Kerala Contemporary','Cantilevered box frames and projections, a sloped roof meeting flat slabs, deep shadows and glass behind timber.','Cantilevers · Box frames · Mixed roof',{roof:'mixed',fl:2,w:150,proj:1,gbal:1,win:'rect',shade:1,e:['palmL','shrub','person']}],
+['k-trop','South India','Kerala','Tropical Modern','Deep overhangs, projecting balconies and sunshades, timber louvres and cross-ventilation built for the monsoon.','Overhangs · Balconies · Louvres',{roof:'mono',fl:2,w:148,louv:1,win:'glass',shade:1,gbal:1,e:['palmL','treeR','person']}],
+['k-baker','South India','Kerala','Sustainable Brick','The Laurie Baker school: exposed brick in rat-trap bond, jaali walls and filler slabs. Honest, cool and low-carbon.','Exposed brick · Jaali · Low-energy',{roof:'gable',pitch:30,fl:2,w:128,tex:'brick',jaali:1,win:'arch',e:['treeL','shrub']}],
+['tn-chet','South India','Tamil Nadu','Chettinad Mansion','Grand colonnaded courtyards, Burma-teak pillars, Athangudi tiles and egg-plaster walls.','Courtyards · Athangudi · Teak pillars',{roof:'para',fl:2,w:166,cols:1,win:'tall',balc:1,e:['palmL','person']}],
+['tn-agra','South India','Tamil Nadu','Agraharam Row House','A narrow, deep home with a raised thinnai on the street, a tiled roof and an inner light-well.','Thinnai · Linear plan · Light-well',{roof:'gable',pitch:26,fl:1,h:34,w:122,cols:1,win:'tall',e:['person','shrub']}],
+['tn-court','South India','Tamil Nadu','Tamil Contemporary Courtyard','Stone and concrete around shaded courts, with slit windows that cut the glare.','Courtyard · Stone · Glare control',{roof:'flat',fl:2,w:150,tex:'stone',win:'slit',jaali:1,e:['treeL','person']}],
+['ka-mang','South India','Karnataka','Mangalorean Tile House','Red Mangalore tiles over laterite walls, timber verandahs and generous eaves.','Mangalore tiles · Laterite · Verandah',{roof:'hip',fl:1,h:34,w:144,cols:1,tex:'later',win:'tall',e:['palmL','treeR']}],
+['ka-maln','South India','Karnataka','Malnad & Coorg Estate','Layered pitched roofs for heavy rain, long verandahs and warm timber interiors.','Estate bungalow · Timber · Verandahs',{roof:'kerala',tier:1,fl:2,w:150,cols:1,win:'tall',e:['treeL','cypressR']}],
+['ka-blr','South India','Karnataka','Bengaluru Garden Contemporary','Garden-city modernism: stone, exposed concrete, planted terraces and indoor-outdoor living.','Green terraces · Stone · Open plan',{roof:'flat',green:1,fl:2,w:150,tex:'stone',win:'glass',shade:1,e:['treeL','person']}],
+['ka-lat','South India','Karnataka','Exposed Laterite & Stone','Local laterite or granite left bare for a warm, earthy, low-maintenance shell.','Laterite · Granite · Earthy',{roof:'gable',pitch:28,fl:2,w:130,tex:'later',win:'deep',e:['palmL','shrub']}],
+['ap-dec','South India','Andhra & Telangana','Deccan Courtyard','Nizami-era homes: cusped arches, lime-plastered courts, chhatris and cool stone floors.','Arches · Courtyard · Lime',{roof:'para',fl:2,w:150,arcade:1,win:'arch',chh:1,e:['treeL','person']}],
+['ap-stone','South India','Andhra & Telangana','Contemporary Deccan Stone','Tandur and Kota stone, flat roofs and shaded jaali screens for the dry Deccan heat.','Kota stone · Jaali · Flat roof',{roof:'flat',fl:2,w:150,tex:'stone',jaali:1,win:'glass',e:['shrub','person']}],
+['goa','West India','Goa','Indo-Portuguese Villa','Colour-washed lime walls, a balcão porch with seats, arched windows and tiled hip roofs.','Balcão · Colour · Arches',{roof:'hip',fl:1,h:36,w:150,arcade:1,win:'arch',e:['palmL','palmR']}],
+['gj-pol','West India','Gujarat','Pol House','A narrow timber-fronted townhouse with carved brackets, balconies and an inner chowk.','Carved timber · Chowk · Balconies',{roof:'gable',pitch:22,fl:3,h:24,w:104,tex:'wood',balc:1,win:'tall',e:['person']}],
+['gj-bhunga','West India','Gujarat','Kutch Bhunga','Circular earthen huts with conical roofs, naturally cool, finished with mud-and-mirror work.','Earth · Circular · Vernacular',{roof:'cone',e:['treeL','person']}],
+['mh-wada','West India','Maharashtra','Maratha Wada','A stone base, timber upper floors and a central chowk: the fortified family courtyard house.','Stone · Timber · Chowk',{roof:'hip',fl:2,w:150,tex:'stone',balc:1,win:'tall',e:['treeL']}],
+['mh-deco','West India','Maharashtra','Bombay Art Deco','Streamlined façades, eyebrow sunshades, stepped crowns and terrazzo floors.','Deco · Terrazzo · Streamlined',{roof:'deco',deco:1,fl:3,h:24,w:122,win:'rect',e:['palmR','person']}],
+['rj-hav','North India','Rajasthan','Rajasthani Haveli','Sandstone, jharokha balconies, chhatris and carved jaalis around cool inner courtyards.','Jharokha · Chhatri · Sandstone',{roof:'para',chh:1,fl:3,h:24,w:132,jhar:1,win:'arch',e:['person']}],
+['rj-neo','North India','Rajasthan','Neo-Rajput Contemporary','Haveli DNA in a modern form: sandstone jaali skins, courtyards and flat roofs.','Jaali skin · Sandstone · Modern',{roof:'flat',fl:2,w:150,jaali:1,tex:'stone',win:'glass',shade:1,e:['treeL','person']}],
+['rj-mug','North India','Rajasthan','Mughal-inspired','Symmetry, pointed arches, domes and charbagh-style gardens with water.','Domes · Symmetry · Gardens',{roof:'dome',chh:1,fl:2,w:140,arcade:1,win:'arch',pool:1,e:['cypressL','cypressR']}],
+['pb-kothi','North India','Punjab & Delhi','Neo-Classical Kothi','A grand, symmetrical front with columns, cornices, a pediment and a porch for arrivals.','Columns · Pediment · Grand porch',{roof:'pedi',fl:2,w:150,cols:1,balc:1,win:'rect',e:['cypressL','cypressR']}],
+['dl-lut','North India','Punjab & Delhi','Lutyens Bungalow','White plaster, deep colonnaded verandahs, high ceilings and wide lawns.','Colonnade · Lawns · High ceilings',{roof:'para',fl:1,h:38,w:166,cols:1,win:'tall',e:['treeL','person']}],
+['hm-kath','North India','Himalayan','Kath-Kuni','Himachal’s alternating courses of timber and stone under slate roofs: warm and earthquake-resilient.','Timber & stone · Slate · Hills',{roof:'gable',pitch:40,slate:1,fl:2,w:104,bands:1,balc:1,win:'rect',e:['cypressL','cypressR']}],
+['hm-chal','North India','Himalayan','Hill Cottage','Steep roofs, timber cladding, big valley-facing windows and a fireplace at the heart.','Steep roof · Timber · Views',{roof:'gable',pitch:54,fl:2,w:112,tex:'wood',win:'glass',chim:1,e:['cypressL','treeR']}],
+['wb-raj','East & Northeast','Bengal','Bengal Rajbari','Zamindari grandeur: colonnaded courtyards, tall green-shuttered windows and a thakur-dalan.','Colonnade · Shutters · Courtyard',{roof:'para',fl:2,w:166,cols:1,win:'tall',balc:1,e:['palmL']}],
+['wb-bang','East & Northeast','Bengal','Do-chala & Terracotta','Curved “bangla” roofs and terracotta brick, with the earthy calm of Santiniketan.','Curved roof · Terracotta · Earth',{roof:'bangla',fl:1,h:38,w:124,tex:'brick',arcade:1,e:['treeL','person']}],
+['ne-assam','East & Northeast','Assam & Northeast','Assam-type House','A light timber frame on a raised plinth, ekra walls and a sloping roof that sheds heavy rain.','Raised · Timber · Lightweight',{roof:'gable',pitch:30,fl:1,h:32,w:142,stilt:1,tex:'wood',win:'rect',e:['palmL','treeR']}],
+['c-min','Contemporary','Contemporary','Modern Minimal','Pure white volumes, hidden details, one large opening and nothing extra.','White · Restraint · Precision',{roof:'flat',fl:2,w:150,win:'slit',bigwin:1,e:['treeL','person']}],
+['c-lux','Contemporary','Contemporary','Ultra-Luxury Contemporary','Dramatic cantilevers, double-height glass, stone and bronze, opening onto a pool deck.','Cantilever · Glass · Pool deck',{roof:'cant',fl:2,w:160,pool:1,e:['palmL','person']}],
+['c-cube','Contemporary','Contemporary','Contemporary Cubic','Interlocking boxes, framed projections, vertical fins and glass balconies.','Box frames · Fins · Glass rail',{roof:'flat',fl:2,w:150,proj:1,fins:1,gbal:1,win:'rect',e:['shrub','person','treeR']}],
+['c-tbrut','Contemporary','Contemporary','Tropical Brutalism','Raw concrete softened by green: deep overhangs, planters spilling over and shaded voids.','Concrete · Planters · Shade',{roof:'brut',green:1,e:['palmL','treeR']}],
+['c-bio','Contemporary','Contemporary','Biophilic & Net-Zero','Green roofs, solar, louvres and planted courts: a house that makes its own energy.','Green roof · Solar · Passive',{roof:'flat',green:1,solar:1,fl:2,w:150,louv:1,win:'glass',e:['treeL','shrub']}],
+['c-glass','Contemporary','Contemporary','Glass Pavilion','A single floating roof plane on slender columns, glass on all sides, landscape all around.','Floating roof · Glass · Landscape',{roof:'pav',e:['treeL','treeR','person']}],
+['c-jap','Contemporary','International','Japandi','Japanese restraint with Scandinavian warmth: timber, soft light and low profiles.','Timber · Soft light · Calm',{roof:'mono',fl:1,h:38,w:150,tex:'wood',win:'glass',e:['treeR']}],
+['c-bawa','Contemporary','International','Tropical Modernism','Sri Lankan-school pavilions: hipped roofs, open colonnades, water and garden flowing through.','Pavilions · Colonnade · Water',{roof:'hip',fl:2,w:150,cols:1,win:'glass',pool:1,e:['palmL','palmR']}],
+['c-med','Contemporary','International','Mediterranean','White stucco, terracotta roofs, arcades and shaded loggias.','Stucco · Terracotta · Loggias',{roof:'hip',fl:2,w:140,arcade:1,win:'arch',balc:1,e:['cypressL','cypressR']}],
+['c-scan','Contemporary','International','Scandinavian','Simple gables, light timber, bright interiors and big windows.','Gables · Light timber · Bright',{roof:'gable',pitch:46,fl:2,w:92,tex:'wood',win:'rect',e:['cypressL','person']}],
+['c-ind','Contemporary','International','Industrial Loft','Exposed brick and steel, black-framed grid glazing and open volumes.','Brick · Steel · Grid glazing',{roof:'flat',fl:2,w:140,tex:'brick',win:'grid',e:['person']}],
+['m-brut','Movements','Twentieth century','Brutalist','Board-marked raw concrete, heavy sculptural mass, deep-set windows and strong shadow.','Raw concrete · Mass · Shadow',{roof:'brut',e:['treeL','person']}],
+['m-bau','Movements','Twentieth century','Bauhaus','Function first: white cubes, ribbon windows, a glazed stair tower and flat roofs.','Ribbon windows · White · Flat roof',{roof:'flat',fl:2,w:140,win:'ribbon',stair:1,e:['person']}],
+['m-mid','Movements','Twentieth century','Mid-century Modern','Low butterfly roofs, clerestory light, a stone chimney and walls of glass.','Butterfly roof · Clerestory · Stone',{roof:'butterfly',fl:1,h:34,w:156,win:'glass',chim:1,e:['treeL','person']}],
+['m-prairie','Movements','Twentieth century','Prairie & Organic','Low, horizontal, rooted in the land: wide hipped eaves, bands of windows and natural materials.','Horizontal · Wide eaves · Organic',{roof:'prairie',fl:2,w:164,win:'ribbon',hband:1,e:['treeL','shrub']}],
+['m-pomo','Movements','Twentieth century','Postmodern','Playful classical references: a split pediment, an oculus and bold geometry.','Wit · Pediment · Geometry',{roof:'pomo',fl:2,w:140,win:'rect',e:['person']}],
+['m-crit','Movements','Twentieth century','Critical Regionalism','Modern form rooted in place: brick and concrete, deep-set openings and climate first.','Brick · Concrete frame · Climate',{roof:'flat',heavy:1,fl:2,w:150,tex:'brick',win:'deep',shade:1,e:['treeL','person']}],
+['m-hitech','Movements','Today & tomorrow','High-tech','An exposed steel frame, cross-bracing and full-height glazing celebrate structure.','Steel frame · Bracing · Glass',{roof:'frame',fl:2,w:140,win:'glass',e:['person']}],
+['m-decon','Movements','Today & tomorrow','Deconstructivist','Tilted volumes, sharp angles and slicing planes that break the box.','Angles · Tilted volumes · Drama',{roof:'decon',e:['person','shrub']}],
+['m-fut','Movements','Today & tomorrow','Futuristic','Sleek capsule volumes floating on slender supports, wrapped in ribbon glazing.','Capsule · Floating · Sleek',{roof:'pod',e:['person','treeR']}],
+['m-par','Movements','Today & tomorrow','Parametric','Curved shells and ribbed surfaces shaped by computation.','Curves · Shells · Ribs',{roof:'shell',w:140,e:['person']}],
+['m-clas','Movements','Classical','European Classical','Columns, pediments, symmetry and ornate mouldings.','Columns · Symmetry · Mouldings',{roof:'pedi',fl:2,w:150,cols:1,win:'tall',balc:1,e:['cypressL','cypressR']}]
+].map(([id,r,g,n,d,t,p])=>({id,r,g,n,d,t,p}));
+const sty=id=>STY.find(s=>s.id===id);
+
+/* ---------- elevation drawing engine (ink & wash) ---------- */
+let UID=0;
+const r2=v=>Math.round(v*100)/100;
+function elev(p,ink,wash){
+ ink=ink||'currentColor';wash=wash||'#a77b4f';const u='e'+(++UID);
+ const G=124,H=p.h||27,fl=p.fl||2,W=p.w||136,cx=120,x0=cx-W/2,x1=cx+W/2,base=G-(p.stilt?13:3),top=base-fl*H;
+ const o=[],a=s=>o.push(s),SK=`stroke="${ink}"`,w=v=>`stroke-width="${v}"`;
+ const R=(x,y,ww,hh,at)=>`<rect x="${r2(x)}" y="${r2(y)}" width="${r2(ww)}" height="${r2(hh)}" ${at}/>`;
+ const PAPER=`fill="${ink}" fill-opacity=".03" ${SK} ${w(1)}`,DK=v=>`fill="${ink}" fill-opacity="${v}"`,WS=v=>`fill="${wash}" fill-opacity="${v}"`,HT=`fill="url(#h${u})"`;
+ const defs=`<defs><pattern id="h${u}" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V2.4" ${SK} ${w(.5)} opacity=".6"/></pattern><pattern id="br${u}" width="9" height="4.5" patternUnits="userSpaceOnUse"><path d="M0 .2H9M0 2.45H9M.2 0V2.25M4.5 2.25V4.5" ${SK} ${w(.3)} opacity=".4" fill="none"/></pattern><pattern id="lt${u}" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 .2H12M0 3.2H12M.2 0V3M6 3V6" ${SK} ${w(.35)} opacity=".4" fill="none"/><circle cx="3" cy="1.6" r=".4" fill="${ink}" opacity=".35"/><circle cx="9" cy="4.6" r=".4" fill="${ink}" opacity=".35"/></pattern><pattern id="sn${u}" width="16" height="10" patternUnits="userSpaceOnUse"><path d="M0 .2H7L9 5L6 10M9 5H16" ${SK} ${w(.35)} opacity=".4" fill="none"/></pattern><pattern id="wd${u}" width="2.6" height="6" patternUnits="userSpaceOnUse"><path d="M1.3 0V6" ${SK} ${w(.3)} opacity=".45"/></pattern><pattern id="cc${u}" width="18" height="6" patternUnits="userSpaceOnUse"><path d="M0 .2H18M.2 0V6" ${SK} ${w(.28)} opacity=".35" fill="none"/><circle cx="4.5" cy="3" r=".5" fill="${ink}" opacity=".4"/><circle cx="13.5" cy="3" r=".5" fill="${ink}" opacity=".4"/></pattern><pattern id="jl${u}" width="3.6" height="3.6" patternUnits="userSpaceOnUse"><path d="M1.8 .3L3.3 1.8 1.8 3.3 .3 1.8Z" fill="${ink}" fill-opacity=".45"/></pattern></defs>`;
+ const TX={brick:'br',later:'lt',stone:'sn',wood:'wd',conc:'cc'};
+ const glass=(x,y,ww,hh,m)=>{let s=R(x,y,ww,hh,`${DK(.12)} ${SK} ${w(.6)}`);s+=`<path d="M${r2(x+ww*.12)} ${r2(y+hh*.88)}L${r2(x+ww*.42)} ${r2(y+hh*.12)}M${r2(x+ww*.3)} ${r2(y+hh*.92)}L${r2(x+ww*.52)} ${r2(y+hh*.36)}" ${SK} ${w(.3)} opacity=".45"/>`;if(m)for(let xx=x+m;xx<x+ww-1;xx+=m)s+=`<path d="M${r2(xx)} ${r2(y)}V${r2(y+hh)}" ${SK} ${w(.35)}/>`;return s};
+ /* entourage */
+ const palm=(x,h=48,f=1)=>{const tx=x+4*f,ty=G-h;let s=`<path d="M${x} ${G}Q${x+5*f} ${G-h*.5} ${tx} ${ty}" ${SK} ${w(1)}/><path d="M${x-1} ${G}Q${x+4*f} ${G-h*.5} ${tx-1} ${ty}" ${SK} ${w(.4)} opacity=".5"/>`;
+  [[-17,7],[-14,-3],[-6,-9],[5,-9],[13,-3],[17,7],[-10,10],[10,10]].forEach(([dx,dy])=>{s+=`<path d="M${tx} ${ty}Q${tx+dx*.5} ${ty+dy-7} ${tx+dx} ${ty+dy}" ${SK} ${w(.7)}/>`;for(let k=.35;k<1;k+=.18){const px=tx+dx*k,py=ty+(dy-7)*k*(1-k)*2+dy*k*k;s+=`<path d="M${r2(px)} ${r2(py)}l${r2(dx>0?1.5:-1.5)} 2.2" ${SK} ${w(.35)} opacity=".7"/>`}});return s};
+ const tree=(x,r=14)=>`<path d="M${x} ${G}V${G-r-6}M${x} ${G-r+2}l-4-4M${x} ${G-r-1}l4-4" ${SK} ${w(.8)}/><g ${DK(.05)} ${SK} ${w(.55)}><circle cx="${x}" cy="${G-r*2-2}" r="${r}"/><circle cx="${x-r*.7}" cy="${G-r*1.45}" r="${r*.62}"/><circle cx="${x+r*.72}" cy="${G-r*1.5}" r="${r*.66}"/></g><path d="M${x-r*.5} ${G-r*2.2}l2 1.5M${x+r*.3} ${G-r*2.5}l2 1.5M${x-r*.2} ${G-r*1.6}l2 1.5M${x+r*.6} ${G-r*1.8}l2 1.5" ${SK} ${w(.4)} opacity=".6"/>`;
+ const cypress=(x,h=44)=>`<path d="M${x} ${G-h}C${x+6.5} ${G-h*.68} ${x+6} ${G-7} ${x} ${G-5}C${x-6} ${G-7} ${x-6.5} ${G-h*.68} ${x} ${G-h}Z" ${DK(.07)} ${SK} ${w(.6)}/><path d="M${x} ${G-5}V${G}M${x-2} ${G-h*.6}l2 2 2-2M${x-3} ${G-h*.35}l3 2 3-2" ${SK} ${w(.45)}/>`;
+ const shrub=x=>`<path d="M${x-9} ${G}c0-5 3-7 6-6 1-4 6-4 7 0 3-1 6 1 5 6" ${DK(.06)} ${SK} ${w(.55)}/>`;
+ const person=(x,s=1)=>`<circle cx="${x}" cy="${r2(G-13.6*s)}" r="${1.5*s}" ${DK(.25)} ${SK} ${w(.5)}/><path d="M${x} ${r2(G-11.9*s)}V${r2(G-6*s)}M${r2(x-2.3*s)} ${r2(G-8.6*s)}L${x} ${r2(G-11.4*s)}L${r2(x+2.1*s)} ${r2(G-8.2*s)}M${x} ${r2(G-6*s)}L${r2(x-1.9*s)} ${G}M${x} ${r2(G-6*s)}L${r2(x+1.7*s)} ${G}" ${SK} ${w(.75)}/>`;
+ const E=p.e||[],L=Math.max(18,x0-20),Rr=Math.min(222,x1+20);
+ const back=()=>{E.forEach(k=>{if(k==='palmL')a(palm(L,50,1));if(k==='palmR')a(palm(Rr,44,-1));if(k==='treeL')a(tree(L));if(k==='treeR')a(tree(Rr,12));if(k==='cypressL')a(cypress(L));if(k==='cypressR')a(cypress(Rr,40))})};
+ const front=()=>{E.forEach(k=>{if(k==='shrub')a(shrub(Math.min(x1-6,206))+shrub(Math.max(x0+10,30)));if(k==='person')a(person(Math.min(x1+8,214),1)+person(Math.min(x1+13,219),.92))});
+  if(p.pool){const px=Math.min(x1-4,186);a(R(px,G+1.5,236-px,5,`fill="${ink}" fill-opacity=".1" ${SK} ${w(.5)}`)+`<path d="M${px+6} ${G+4}h8M${px+20} ${G+5}h12M${px+38} ${G+3.6}h6" ${SK} ${w(.35)} opacity=".6"/>`)}};
+ const ground=()=>{let g='';for(let x=7;x<236;x+=8.5)g+=`M${r2(x)} ${G}l1.2-2.4`;a(`<path d="M2 ${G}H238" ${SK} ${w(1.2)}/><path d="${g}" ${SK} ${w(.35)} opacity=".45"/><path d="M${Math.max(4,x0-16)} ${G+4.5}H${Math.min(236,x1+44)}" ${SK} ${w(.3)} opacity=".4"/>`);
+  if(p.dims){const dy=G+16,rx=Math.min(235,x1+30);a(`<path class="dm" d="M${x0} ${base+4}V${dy+3}M${x1} ${base+4}V${dy+3}" ${SK} ${w(.35)} stroke-dasharray="1.5 1.5" opacity=".6"/><path d="M${x0-3} ${dy}H${x1+3}M${x0-1.6} ${dy+1.6}l3.2-3.2M${x1-1.6} ${dy+1.6}l3.2-3.2M${rx} ${G+3}V${top-34}M${rx-1.6} ${G+1.6}l3.2-3.2M${rx-1.6} ${top-30.4}l3.2-3.2" ${SK} ${w(.55)}/>`)}};
+ const done=()=>{front();ground();return `<svg viewBox="0 0 240 ${p.dims?146:142}" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linejoin="round" stroke-linecap="round" ${p.size||''} aria-hidden="true">${defs}${o.join('')}</svg>`};
+ back();
+ const RF=p.roof;
+ /* special forms */
+ if(RF==='cone'){const hut=(x,ww,hh)=>{const y=G-hh,ap=y-ww*.82;let th='';for(let k=1;k<8;k++)th+=`M${x} ${r2(ap)}L${r2(x-ww/2-8+k*(ww+16)/8)} ${y}`;return R(x-ww/2,y,ww,hh,`fill="url(#lt${u})" ${SK} ${w(.9)}`)+R(x-ww/2,y,ww,4,HT)+`<path d="M${x-ww/2-8} ${y}L${x} ${r2(ap)}L${x+ww/2+8} ${y}Z" ${WS(.3)} ${SK} ${w(.9)}/><path d="${th}" ${SK} ${w(.3)} opacity=".6"/><path d="M${x-5} ${G}V${G-13}a5 5 0 0 1 10 0V${G}" ${DK(.15)} ${SK} ${w(.7)}/>`};a(hut(cx-26,60,33)+hut(cx+44,42,25));return done()}
+ if(RF==='shell'){a(`<path d="M${x0-24} ${G}C${x0-16} ${G-78} ${cx+8} ${G-104} ${x1+28} ${G}Z" ${PAPER}/>`);for(let k=1;k<7;k++)a(`<path d="M${r2(x0-24+k*13)} ${G}C${r2(x0-14+k*11)} ${r2(G-76+k*9.5)} ${r2(cx+8-k*3)} ${r2(G-102+k*13)} ${r2(x1+28-k*6)} ${G}" ${SK} ${w(.4)} opacity=".55"/>`);a(R(x0-12,G-18,W+26,18,HT)+glass(x0-6,G-16,W+18,16,13));return done()}
+ if(RF==='cant'){const gx0=x0+16,gx1=x1-40,ux0=x0-8,ux1=x1+20,yu=base-2*H-4;
+  a(R(x0+6,base,W+10,G-base,DK(.06))+R(gx0,base-H,gx1-gx0,H,'')+glass(gx0,base-H,gx1-gx0,H,11)+R(ux0,base-H,ux1-ux0,3.5,HT));
+  a(R(ux0,yu,ux1-ux0,H+4,PAPER)+R(ux0+(ux1-ux0)*.6,yu,(ux1-ux0)*.4,H+4,`fill="url(#wd${u})"`)+glass(ux0+8,yu+8,(ux1-ux0)*.5,H-10,12)+R(ux0-4,yu-4,ux1-ux0+8,4,`${DK(.2)} ${SK} ${w(.8)}`)+R(ux0,yu,ux1-ux0,3,HT)+`<path d="M${ux0+(ux1-ux0)*.5+8} ${yu+H-1}V${yu+8}" ${SK} ${w(.3)}/>`);
+  a(R(gx1+4,base-H+3,1.6,H-3,`${DK(.3)}`));return done()}
+ if(RF==='brut'){const mx0=x0-18,mx1=x1+18;
+  a(R(x0+14,base-H,W-28,H,'')+glass(x0+14,base-H,W-28,H,16)+R(x0+2,base-H,12,H,`fill="url(#cc${u})" ${SK} ${w(.9)}`)+R(x1-14,base-H,12,H,`fill="url(#cc${u})" ${SK} ${w(.9)}`)+R(x0-4,base,W+8,G-base,DK(.07)));
+  a(R(mx0,top-8,mx1-mx0,H+8,`${DK(.06)} ${SK} ${w(1.1)}`)+R(mx0,top-8,mx1-mx0,H+8,`fill="url(#cc${u})"`)+R(mx0,base-H,mx1-mx0,4,HT));
+  for(let j=0;j<5;j++){const ox=mx0+10+j*((mx1-mx0-20)/5),ow=(mx1-mx0-20)/5-8;a(R(ox,top-1,ow,H-8,`${HT} ${SK} ${w(.7)}`)+glass(ox+3,top+2,ow-3,H-11))}
+  a(R(mx0-3,top-13,mx1-mx0+6,5,`${DK(.16)} ${SK} ${w(.9)}`));
+  if(p.green){for(let x=mx0+4;x<mx1-2;x+=7)a(`<circle cx="${x}" cy="${top-15}" r="4" ${DK(.06)} ${SK} ${w(.5)}/>`);a(`<path d="M${mx0+6} ${top-11}q2 8 0 16M${mx0+30} ${top-11}q-2 6 0 12M${mx1-10} ${top-11}q2 9-1 18" ${SK} ${w(.5)}/>`)}
+  return done()}
+ if(RF==='pod'){a(R(x0+20,base-H,W-56,H,'')+glass(x0+20,base-H,W-56,H,12)+`<path d="M${cx-12} ${base}L${cx-2} ${base-H}M${cx+8} ${base}L${cx-2} ${base-H}M${x1-14} ${base}L${x1-20} ${base-H}" ${SK} ${w(1.2)}/>`+R(x0-4,base,W+8,G-base,DK(.06)));
+  const yy=base-2*H-4,hh=H+6;a(`<rect x="${x0-20}" y="${yy}" width="${W+44}" height="${hh}" rx="${hh/2}" ${PAPER} stroke-width="1.1"/><rect x="${x0-6}" y="${yy+9}" width="${W+16}" height="9" rx="4.5" ${DK(.13)} ${SK} ${w(.6)}/><path d="M${x0+10} ${yy+17}L${x0+24} ${yy+10}M${x0+40} ${yy+17}L${x0+54} ${yy+10}" ${SK} ${w(.3)} opacity=".5"/>`+R(x0+4,base-H,W-8,2.6,HT)+`<rect x="${cx+10}" y="${yy-14}" width="${W*.42}" height="16" rx="8" ${PAPER}/><rect x="${cx+18}" y="${yy-9}" width="${W*.3}" height="5" rx="2.5" ${DK(.13)}/>`);return done()}
+ if(RF==='decon'){a(R(x0+10,base-H,W-44,H,'')+glass(x0+10,base-H,W-44,H,12)+R(x0+6,base,W-36,G-base,DK(.06)));
+  a(`<path d="M${x0-12} ${base-H+2}L${x1-4} ${base-H-8}L${x1+16} ${top-14}L${x0+4} ${top+4}Z" ${PAPER}/><path d="M${x0-12} ${base-H+2}L${x1-4} ${base-H-8}L${x1-3} ${base-H-5}L${x0-11} ${base-H+5}Z" ${HT}/>`);
+  for(let k=0;k<4;k++)a(`<path d="M${x0+8+k*24} ${base-H-6-k*1.6}L${x0+18+k*24} ${top+4-k*2.4}" ${SK} ${w(2.2)} opacity=".75"/>`);
+  a(`<path d="M${x1-34} ${G}L${x1-26} ${G}L${x1+8} ${top-24}L${x1+1} ${top-26}Z" ${DK(.2)} ${SK} ${w(.8)}/>`);return done()}
+ if(RF==='pav'){const y=base-32;a(R(x0-4,base,W+8,G-base,DK(.06))+glass(x0+10,y+4,W-20,32-4,14)+R(x0-26,y-4,W+52,4.5,`${DK(.18)} ${SK} ${w(.9)}`)+R(x0-26,y+.5,W+52,3,HT));[x0-14,x0+4,x1-4,x1+14].forEach(x=>a(R(x-.8,y+.5,1.6,base-y-.5,DK(.5))));return done()}
+ /* stilts */
+ if(p.stilt){[x0+6,cx,x1-6].forEach(xx=>a(R(xx-1.6,base,3.2,G-base,`${DK(.15)} ${SK} ${w(.6)}`)));a(`<path d="M${cx+16} ${G}L${cx+10} ${base}M${cx+24} ${G}L${cx+18} ${base}M${cx+12} ${G-4}H${cx+20}M${cx+13} ${G-8}H${cx+21}" ${SK} ${w(.5)}/>`)}
+ else a(R(x0-4,base,W+8,G-base,`${DK(.07)} ${SK} ${w(.5)}`));
+ /* chimney behind roof */
+ if(p.chim)a(R(x1-34,top-34,10,34,`fill="url(#sn${u})" ${SK} ${w(.8)}`)+R(x1-36,top-36,14,3,DK(.2)));
+ /* body */
+ a(R(x0,top,W,fl*H,PAPER));
+ if(TX[p.tex])a(R(x0,top,W,fl*H,`fill="url(#${TX[p.tex]}${u})"`));
+ if(p.bands)for(let y=top+4;y<base-2;y+=7)a(R(x0,y,W,2.2,WS(.38)));
+ if(p.hband)for(let i=0;i<fl;i++)a(R(x0-2,base-i*H-H+2,W+4,2,DK(.18)));
+ for(let i=1;i<fl;i++)a(R(x0-2,base-i*H-1.6,W+4,3.2,`${DK(.12)} ${SK} ${w(.5)}`)+R(x0,base-i*H+1.6,W,2.2,HT));
+ /* windows */
+ const win=(wx,yt,t)=>{const ww=t==='tall'?9:t==='slit'?4:t==='grid'?18:t==='deep'?14:12,wh=t==='tall'?Math.min(19,H-8):t==='slit'?H-9:t==='grid'?H-9:t==='deep'?H-10:Math.min(13,H-10),y=yt+(H-wh)/2+1;let s='';
+  if(t==='arch')s=`<path d="M${r2(wx-ww/2)} ${r2(y+wh)}V${r2(y+ww/2)}A${ww/2} ${ww/2} 0 0 1 ${r2(wx+ww/2)} ${r2(y+ww/2)}V${r2(y+wh)}Z" ${DK(.12)} ${SK} ${w(.6)}/><path d="M${wx} ${r2(y+1)}V${r2(y+wh)}" ${SK} ${w(.35)}/>`;
+  else if(t==='deep')s=R(wx-ww/2,y,ww,wh,`${HT} ${SK} ${w(.7)}`)+glass(wx-ww/2+3,y+3,ww-3,wh-3);
+  else s=glass(wx-ww/2,y,ww,wh,t==='grid'?6:t==='rect'?ww/2:0);
+  if(t==='grid')s+=`<path d="M${r2(wx-9)} ${r2(y+wh/3)}H${r2(wx+9)}M${r2(wx-9)} ${r2(y+wh*2/3)}H${r2(wx+9)}" ${SK} ${w(.45)}/>`;
+  if(t==='tall')s+=R(wx-ww/2-3.6,y,3,wh,`${WS(.35)} ${SK} ${w(.4)}`)+R(wx+ww/2+.6,y,3,wh,`${WS(.35)} ${SK} ${w(.4)}`);
+  if(p.deco)s+=`<path d="M${r2(wx-ww/2-3)} ${r2(y-2.5)}H${r2(wx+ww/2+3)}" ${SK} ${w(1.4)}/>`;
+  return s+`<path d="M${r2(wx-ww/2-1.5)} ${r2(y+wh)}H${r2(wx+ww/2+1.5)}" ${SK} ${w(.9)}/>`};
+ for(let i=0;i<fl;i++){const yb=base-i*H,yt=yb-H;
+  if(p.win==='glass'){a(glass(x0+8,yt+5,W-16,H-7,16));continue}
+  if(p.win==='ribbon'){a(glass(x0+8,yt+H*.32,(p.stair?W-38:W-16),H*.42,10));continue}
+  if(i===0&&p.arcade)continue;
+  if(p.bigwin&&i===fl-1){a(glass(x0+10,yt+4,W*.45,H-7,0));a(win(x1-18,yt,'slit')+win(x1-30,yt,'slit'));continue}
+  const n=Math.max(2,Math.round(W/34));for(let j=0;j<n;j++){const wx=x0+W*(j+.5)/n;if(i===0&&Math.abs(wx-cx)<W/n/2+2)continue;if(p.proj&&i===fl-1&&wx>x0+W*.5)continue;a(win(wx,yt,p.win||'rect'))}}
+ if(p.stair)a(glass(x1-26,top-8,18,fl*H+8,0)+`<path d="${Array.from({length:fl*3+1},(_,k)=>`M${x1-26} ${r2(top-6+k*(fl*H+6)/(fl*3+1))}H${x1-8}`).join('')}" ${SK} ${w(.35)}/>`+R(x1-28,top-10,22,2.5,DK(.2)));
+ if(!['glass','ribbon'].includes(p.win)&&!p.arcade){const dh=Math.min(20,H-4);a(p.win==='arch'?`<path d="M${cx-6} ${base}V${base-dh+6}A6 6 0 0 1 ${cx+6} ${base-dh+6}V${base}Z" ${WS(.4)} ${SK} ${w(.8)}/>`:R(cx-6,base-dh,12,dh,`${WS(.4)} ${SK} ${w(.8)}`)+`<path d="M${cx} ${base-dh}V${base}" ${SK} ${w(.35)}/>`);a(`<path d="M${cx-9} ${base+1.2}H${cx+9}M${cx-11} ${base+2.6}H${cx+11}" ${SK} ${w(.5)}/>`)}
+ if(p.win==='ribbon'&&!p.stair)a(R(cx+W*.25,base-H+6,10,H-6,`${WS(.4)} ${SK} ${w(.7)}`));
+ if(p.arcade){const m=Math.max(3,Math.round(W/26)),bw=W/m,rr=bw/2-3;for(let j=0;j<m;j++){const bx=x0+j*bw;a(`<path d="M${r2(bx+3)} ${base}V${r2(base-H+4+rr)}A${r2(rr)} ${r2(rr)} 0 0 1 ${r2(bx+bw-3)} ${r2(base-H+4+rr)}V${base}" ${HT} ${SK} ${w(.8)}/>`)}}
+ if(p.cols){const m=Math.max(3,Math.round(W/24));a(R(x0-5,base-H+1,W+10,3.2,`fill="${ink}" fill-opacity=".08" ${SK} ${w(.8)}`)+R(x0,base-H+4.2,W,2.2,HT));for(let j=0;j<=m;j++){const x=x0+2+j*(W-4)/m;a(R(x-1.7,base-H+4.2,3.4,H-6,`fill="${ink}" fill-opacity=".05" ${SK} ${w(.7)}`)+`<path d="M${r2(x-2.8)} ${base-H+5}H${r2(x+2.8)}M${r2(x-2.8)} ${base-2}H${r2(x+2.8)}" ${SK} ${w(.7)}/>`)}}
+ if(p.balc&&fl>=2){const y=base-H,b0=x0+W*.24,b1=x0+W*.76;let bs='';for(let x=b0;x<=b1;x+=2.6)bs+=`M${r2(x)} ${y-8}V${y-1.5}`;a(R(b0-3,y-1.5,b1-b0+6,3,`${DK(.15)} ${SK} ${w(.6)}`)+R(b0-1,y+1.5,b1-b0+2,2,HT)+`<path d="M${r2(b0-3)} ${y-8}H${r2(b1+3)}${bs}" ${SK} ${w(.4)}/>`)}
+ if(p.gbal&&fl>=2){const y=base-H,b0=x0-8,b1=x0+W*.52;a(R(b0,y-1.6,b1-b0,3.2,`${DK(.14)} ${SK} ${w(.7)}`)+R(b0+2,y+1.6,b1-b0-2,2.6,HT)+R(b0,y-10,b1-b0,8.4,`${DK(.07)} ${SK} ${w(.5)}`)+`<path d="M${b0} ${y-10}H${b1}" ${SK} ${w(.9)}/>`)}
+ if(p.shade)for(let i=0;i<fl;i++){const y=base-(i+1)*H+2;a(R(x0-12,y-1.2,W+24,2.4,`${DK(.15)} ${SK} ${w(.6)}`)+R(x0,y+1.2,W,3,HT))}
+ if(p.jhar)for(let i=1;i<fl;i++){const yt=base-(i+1)*H;[x0+W*.25,x0+W*.75].forEach(xx=>a(R(xx-9,yt+5,18,H-8,`fill="${ink}" fill-opacity=".03" ${SK} ${w(.8)}`)+R(xx-6,yt+9,12,H-15,`fill="url(#jl${u})" ${SK} ${w(.4)}`)+`<path d="M${r2(xx-11)} ${yt+6}Q${r2(xx)} ${yt-4} ${r2(xx+11)} ${yt+6}Z" ${WS(.35)} ${SK} ${w(.7)}/><path d="M${r2(xx-9)} ${yt+H-3}L${r2(xx-6)} ${yt+H+2}H${r2(xx+6)}L${r2(xx+9)} ${yt+H-3}" ${SK} ${w(.7)}/>`))}
+ if(p.jaali){const jx=x0+W*.56,jw=W*.38;a(R(jx,top+4,jw,H-7,`fill="${ink}" fill-opacity=".02" ${SK} ${w(.6)}`)+R(jx,top+4,jw,H-7,`fill="url(#jl${u})"`))}
+ if(p.louv){let l='';for(let x=x0+W*.5;x<x1-4;x+=3)l+=`M${r2(x)} ${top+3}V${top+H-2}`;a(R(x0+W*.5-2,top+2,W*.5-4,H-3,`fill="${ink}" fill-opacity=".02"`)+`<path d="${l}" stroke="${wash}" ${w(1.1)}/><path d="${l}" ${SK} ${w(.3)} opacity=".6"/>`)}
+ if(p.fins){for(let x=x1-34;x<x1-4;x+=4.4)a(R(x,top+2,1.5,fl*H-4,`${DK(.25)}`)+R(x+1.5,top+2,1.3,fl*H-4,HT))}
+ if(p.proj&&fl>=2){const fx0=x0+W*.5,fx1=x1+14,fy0=top-4,fy1=base-H+3;a(R(fx0+4,fy0+4,fx1-fx0-8,fy1-fy0-8,'')+glass(fx0+4,fy0+4,fx1-fx0-8,fy1-fy0-8,10)+R(fx0+4,fy0+4,3,fy1-fy0-8,HT)+R(fx0+4,fy0+4,fx1-fx0-8,2.6,HT));a(`<path d="M${fx0} ${fy0}H${fx1}V${fy1}H${fx0}ZM${fx0+4} ${fy0+4}H${fx1-4}V${fy1-4}H${fx0+4}Z" fill-rule="evenodd" ${DK(.1)} ${SK} ${w(1)}/>`+R(x1,fy1,fx1-x1,3,HT))}
+ /* roofs */
+ const tiles=(L0,R0,L1,R1,y0,y1,n)=>{let s='';for(let k=1;k<n;k++){const f=k/n,y=y0+(y1-y0)*f;s+=`M${r2(L0+(L1-L0)*f)} ${r2(y)}H${r2(R0+(R1-R0)*f)}`}return `<path d="${s}" ${SK} ${w(.35)} opacity=".55"/>`};
+ const eave=()=>a(R(x0,top,W,4.6,HT));
+ if(RF==='kerala'){const rh=24;eave();a(`<path d="M${x0-17} ${top}L${x1+17} ${top}L${x1-14} ${top-rh}L${x0+14} ${top-rh}Z" ${WS(.3)} ${SK} ${w(1)}/>`+tiles(x0-17,x1+17,x0+14,x1-14,top,top-rh,7)+`<path d="M${cx-21} ${top-rh}L${cx} ${top-rh-17}L${cx+21} ${top-rh}Z" ${WS(.45)} ${SK} ${w(1)}/><path d="M${cx-13} ${top-rh-1}L${cx} ${top-rh-10.5}L${cx+13} ${top-rh-1}Z" fill="url(#wd${u})" ${SK} ${w(.4)}/><path d="M${cx} ${top-rh-17}V${top-rh-23}M${x0-17} ${top}h-2M${x1+17} ${top}h2" ${SK} ${w(.6)}/>`);
+  if(p.tier&&fl>=2){const y=base-H;a(R(x0,y+5,W,3,HT)+`<path d="M${x0-14} ${y+5}L${x1+14} ${y+5}L${x1-1} ${y-6}L${x0+1} ${y-6}Z" ${WS(.3)} ${SK} ${w(.9)}/>`+tiles(x0-14,x1+14,x0+1,x1-1,y+5,y-6,4))}}
+ if(RF==='hip'){const rh=20,ins=W*.28;eave();a(`<path d="M${x0-13} ${top}L${x1+13} ${top}L${r2(x1-ins)} ${top-rh}L${r2(x0+ins)} ${top-rh}Z" ${WS(.3)} ${SK} ${w(1)}/>`+tiles(x0-13,x1+13,x0+ins,x1-ins,top,top-rh,6))}
+ if(RF==='gable'){const pt=p.pitch||32;eave();let sc='';if(p.slate){for(let r=1;r<pt/4.5;r++){const yy=top-r*4.5,hw=(W/2+10)*(1-r*4.5/pt);for(let xx=cx-hw+3;xx<cx+hw-3;xx+=4.6)sc+=`M${r2(xx-2.3)} ${r2(yy)}q2.3 2.2 4.6 0`}}
+  a(`<path d="M${x0-11} ${top}L${cx} ${top-pt}L${x1+11} ${top}Z" ${p.slate||p.tex==='wood'?DK(.13):WS(.3)} ${SK} ${w(1)}/><path d="M${x0+2} ${top}L${cx} ${top-pt+7}L${x1-2} ${top}" ${SK} ${w(.5)}/>`+(p.slate?`<path d="${sc}" ${SK} ${w(.3)} opacity=".55"/>`:tiles(x0-11,x1+11,cx,cx,top,top-pt,7))+`<circle cx="${cx}" cy="${r2(top-pt*.4)}" r="2.4" ${DK(.15)} ${SK} ${w(.5)}/>`)}
+ if(RF==='flat'){const th=p.heavy?8:4.5;a(R(x0,top,W,3,HT)+R(x0-(p.heavy?6:9),top-th,W+(p.heavy?12:18),th,`${DK(.14)} ${SK} ${w(.8)}`))}
+ if(RF==='mixed'){a(R(x0,top,W,4,HT)+`<path d="M${x0-13} ${top+1}L${r2(x0+W*.3)} ${top-23}L${cx+9} ${top+1}Z" ${WS(.3)} ${SK} ${w(1)}/>`+tiles(x0-13,cx+9,x0+W*.3,x0+W*.3,top+1,top-23,6)+R(cx+4,top-5,x1-cx+20,5,`${DK(.16)} ${SK} ${w(.8)}`))}
+ if(RF==='mono'){const yr=x=>top+8+(x-(x0-16))*((top-14)-(top+8))/(W+36);a(`<path d="M${x0} ${top}H${x1}V${r2(yr(x1))}L${x0} ${r2(yr(x0))}Z" ${DK(.12)} ${SK} ${w(.5)}/><path d="M${x0-16} ${top+3}L${x1+20} ${top-19}L${x1+20} ${top-14}L${x0-16} ${top+8}Z" ${WS(.4)} ${SK} ${w(1)}/>`+R(x0,top,W,3,HT))}
+ if(RF==='butterfly'){a(`<path d="M${x0} ${top}H${x1}V${top-11}L${cx} ${top-2}L${x0} ${top-11}Z" ${DK(.12)} ${SK} ${w(.5)}/><path d="M${x0-14} ${top-13}L${cx} ${top-2}L${x1+14} ${top-13}L${x1+14} ${top-17}L${cx} ${top-6}L${x0-14} ${top-17}Z" ${DK(.16)} ${SK} ${w(1)}/>`+R(x0,top,W,3,HT))}
+ if(RF==='prairie'){a(R(x0,top,W,5,HT)+`<path d="M${x0-24} ${top}L${x1+24} ${top}L${x1-18} ${top-11}L${x0+18} ${top-11}Z" ${WS(.25)} ${SK} ${w(1)}/>`+R(x0-24,top-1.2,W+48,2.4,DK(.3))+R(cx-6,top-20,12,9,`fill="url(#br${u})" ${SK} ${w(.8)}`))}
+ if(RF==='frame'){a(R(x0-12,top-4.5,W+24,4.5,`${DK(.14)} ${SK} ${w(.8)}`)+R(x0,top,W,3,HT));[x0-9,cx,x1+7].forEach(x=>a(R(x,top-16,2.4,base-top+16,DK(.6))));a(R(x0-12,top-17,W+26,2.4,DK(.6))+`<path d="M${cx+2.4} ${top-14}L${x1+7} ${base}M${x1+7} ${top-14}L${cx+2.4} ${base}M${x0-6.6} ${top-14}L${cx} ${top-4}" ${SK} ${w(.6)}/>`)}
+ if(['para','dome','pedi','pomo'].includes(RF)){a(R(x0-3,top-9,W+6,9,`fill="${ink}" fill-opacity=".04" ${SK} ${w(.9)}`)+`<path d="M${x0-6} ${top-9}H${x1+6}M${x0-3} ${top-3}H${x1+3}" ${SK} ${w(1.3)}/>`+R(x0,top,W,2.6,HT));
+  if(RF==='para'){let d='';for(let x=x0+2;x<x1-2;x+=4)d+=`M${r2(x)} ${top-8}V${top-4.2}`;a(`<path d="${d}" ${SK} ${w(.35)} opacity=".6"/>`)}
+  if(RF==='dome')a(R(cx-22,top-12,44,3,`fill="${ink}" fill-opacity=".05" ${SK} ${w(.7)}`)+`<path d="M${cx-20} ${top-12}C${cx-20} ${top-38} ${cx-4} ${top-44} ${cx} ${top-48}C${cx+4} ${top-44} ${cx+20} ${top-38} ${cx+20} ${top-12}Z" fill="${ink}" fill-opacity=".04" ${SK} ${w(.9)}/><path d="M${cx-11} ${top-12}C${cx-11} ${top-32} ${cx-3} ${top-40} ${cx} ${top-46}M${cx} ${top-48}V${top-56}" ${SK} ${w(.45)}/>`);
+  if(RF==='pedi')a(`<path d="M${cx-32} ${top-9}L${cx} ${top-27}L${cx+32} ${top-9}Z" fill="${ink}" fill-opacity=".04" ${SK} ${w(.9)}/><path d="M${cx-24} ${top-11}L${cx} ${top-23}L${cx+24} ${top-11}Z" ${SK} ${w(.45)}/><circle cx="${cx}" cy="${top-15}" r="2.4" ${SK} ${w(.5)}/>`);
+  if(RF==='pomo')a(`<path d="M${cx-34} ${top-9}L${cx-5} ${top-30}V${top-9}ZM${cx+34} ${top-9}L${cx+5} ${top-30}V${top-9}Z" ${WS(.3)} ${SK} ${w(.9)}/><circle cx="${cx}" cy="${top+11}" r="7" ${DK(.12)} ${SK} ${w(.9)}/><path d="M${cx-7} ${top+11}H${cx+7}M${cx} ${top+4}V${top+18}" ${SK} ${w(.4)}/>`)}
+ if(RF==='bangla')a(R(x0,top,W,4,HT)+`<path d="M${x0-15} ${top+5}Q${cx} ${top-9} ${x1+15} ${top+5}L${x1-6} ${top-15}Q${cx} ${top-37} ${x0+6} ${top-15}Z" ${WS(.3)} ${SK} ${w(1)}/><path d="M${x0-5} ${top-3}Q${cx} ${top-22} ${x1+5} ${top-3}M${x0} ${top-9}Q${cx} ${top-29} ${x1} ${top-9}" ${SK} ${w(.4)} opacity=".6"/>`);
+ if(RF==='deco'){a(R(x0-3,top-4,W+6,4,`${DK(.12)} ${SK} ${w(.8)}`)+R(cx-24,top-11,48,7,`fill="${ink}" fill-opacity=".04" ${SK} ${w(.8)}`)+R(cx-14,top-18,28,7,`fill="${ink}" fill-opacity=".04" ${SK} ${w(.8)}`)+R(cx-5,top-26,10,8,`fill="${ink}" fill-opacity=".04" ${SK} ${w(.8)}`)+`<path d="M${x0} ${top+6}H${x0+26}M${x0} ${top+9}H${x0+20}M${x0} ${top+12}H${x0+14}M${cx} ${top-26}V${top-32}" ${SK} ${w(.6)}/>`)}
+ if(p.chh)[x0+11,x1-11].forEach(xx=>{const y=top-9;a(`<path d="M${r2(xx-6)} ${y}V${y-8}M${r2(xx+6)} ${y}V${y-8}" ${SK} ${w(.8)}/>`+R(xx-8,y-9.5,16,1.8,`fill="${ink}" fill-opacity=".06" ${SK} ${w(.6)}`)+`<path d="M${r2(xx-8)} ${y-9.5}Q${r2(xx)} ${y-24} ${r2(xx+8)} ${y-9.5}Z" fill="${ink}" fill-opacity=".04" ${SK} ${w(.8)}/><path d="M${r2(xx)} ${y-16.5}V${y-21}" ${SK} ${w(.6)}/>`)});
+ if(p.green&&RF!=='brut'){const end=p.solar?x0+W*.55:x1-4;for(let x=x0+6;x<end;x+=8.5)a(`<circle cx="${r2(x)}" cy="${top-9}" r="4.6" ${DK(.06)} ${SK} ${w(.5)}/>`)}
+ if(p.solar)for(let k=0;k<3;k++){const px=x1-44+k*13;a(`<path d="M${px} ${top-6}L${px+10} ${top-14}L${px+12.5} ${top-12}L${px+2.5} ${top-4}Z" ${DK(.3)} ${SK} ${w(.6)}/>`)}
+ return done();
+}
+const artHtml=s=>CONFIG.images[s.id]?`<img src="${esc(CONFIG.images[s.id])}" alt="${esc(s.n)}" loading="lazy">`:elev(s.p);
+const refUrl=s=>`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(s.n+(['Contemporary','International','Twentieth century','Today & tomorrow','Classical'].includes(s.g)?'':' '+s.g)+' architecture house exterior')}`;
+
+/* ---------- help & samples ---------- */
+const HELP={
+0:{t:'How this Q&A works',tips:['Eight short chapters. Most people finish in about 20 minutes.','Answers save on this device as you go. Close the page and continue later on the same phone or computer.','Use Autofill on any chapter to see a finished example. Edit it, or tap Clear to remove it.','When you are done, open Review & send, tap Download PDF, then Share on WhatsApp.'],why:'Every project we design begins with a brief. The more we understand before we meet, the more our first sketch will feel like yours.'},
+1:{t:'Client & site',tips:['If you live abroad, add someone in India who can visit the site for you.','Site area: use the unit on your land documents (cents, sq.ft, grounds or guntha). We convert it.','Google Maps pin: long-press your plot, tap Share, then Copy link.','Road side and width affect setbacks, the entrance and Vastu, so they matter early.'],why:'Site size, access and surroundings tell us what local rules allow, where the light comes from and what to frame or screen.'},
+2:{t:'The project',tips:['Choose the closest type; explain anything unusual in the notes.','Tell us everything you would like us to handle, so our proposal covers it.'],why:'The type of project decides which questions follow. Residential projects get a detailed room programme; others get a space list.'},
+3:{t:'Design language',tips:['Shortlist up to three. Your first pick is treated as your favourite.','Tap See real examples to open photographs of each style in a new tab.','Mixing is welcome: many of our homes blend a regional language with a contemporary one.','Paste Pinterest boards or Instagram posts you love under Reference links.'],why:'A shortlist gives us a shared vocabulary. We never copy a style; we use it to understand what moves you.'},
+4:{t:'Spaces & area',tips:['Built-up area is the total covered floor area of all floors, including walls.','From 1,500 sq.ft, every home starts with our base: 3 bedrooms, 2 kitchens (main + work), 2 living rooms and a dining hall.','Choose Fully custom to set every count yourself.','The area check is indicative; we test it properly at concept stage.'],why:'The programme (rooms and their sizes) is the backbone of every plan. The area check tells us early if the wish list and the budget agree.'},
+5:{t:'Lifestyle',tips:['Only the homeowner’s daily rhythm and routine are required.','Describe how you live today, not how you think you should.','The rhythm bar shows how many waking hours you spend at home. It guides where we put light, views and comfort.','Add family members if their routine or needs matter, for example an elder who needs a ground-floor room.'],why:'Homes that feel effortless are planned around real routines: morning light where you have tea, quiet where you work, space where you gather.'},
+6:{t:'Interiors & detailing',tips:['Pick what you are drawn to; we will guide the final specification.','Vastu: tell us how strictly to follow it, so we plan the right way from day one.','The architect’s questions are optional, but they are often the most useful answers we get.'],why:'Finishes and systems drive both the feel and the cost. Knowing them early avoids redesign later.'},
+7:{t:'Budget & timeline',tips:['A realistic range helps us design the right building the first time.','Tell us whether interiors and landscape sit inside the budget.','Where to spend more helps us prioritise when choices get tight.'],why:'Budget and timeline decide the structure, materials and sequence of the whole project.'},
+8:{t:'Export & share',tips:['Tap Download PDF. On a phone it may open a preview; use Save or Share from there.','Tap Share on WhatsApp and attach the PDF to the message.','If a download is blocked, use Copy as text and paste it into WhatsApp.'],why:'The PDF becomes the brief for your first meeting with us.'}};
+const SAMPLE={
+1:{f:{name:'Anjali Nair',co:'Rahul Nair',email:'anjali.nair@example.com',mobile:'+91 98450 12345',prof:'Cardiologist',addr:'Flat 12B, Lakeside Residency, Varthur Road, Bengaluru 560087',base:'In India',site:'Plot 47, Green Meadows Layout, Kakkanad',town:'Kakkanad, Ernakulam',state:'Kerala',maps:'https://maps.app.goo.gl/sample',area:'12',area_u:'cents',dims:'60 ft × 87 ft',road:['East'],roadw:'30 ft',topo:'Gentle slope',onsite:['Empty plot','Trees to keep'],around:['Houses','Paddy / farmland'],v_good:'Paddy fields to the east; an old mango tree on the north edge',v_bad:'Neighbour’s blank wall on the south side',util:['Electricity','Municipal water','Borewell / well'],docs:['Title deed / sale deed','Survey sketch']}},
+2:{f:{ptype:'Residential',psub:'Independent house / villa',work:'New construction',stage:'Land purchased',pname:'The Courtyard House',why:'The children are growing, Rahul’s mother is moving in with us, and we want a home we will not outgrow.',stay:'Forever home',prior:'No',scope:['Architecture','Interior design','Landscape design','Permit drawings & approvals','Site supervision']}},
+3:{sty:['k-cont','k-trop','c-jap'],f:{facade:'Warm & welcoming',roof:'Mix of sloped & flat',mats:['Laterite','Timber','Exposed concrete','Clay roof tiles'],palette:'Natural material tones',open:'Private to the street, open to a courtyard',avoid:'Shiny cladding; large glass facing west'}},
+4:{f:{bua:'3200',floors:'G + 1',levels:['Usable terrace'],pmode:PM[0],k_type:'Open show kitchen + closed work kitchen',sp_arr:['Car porch','Sit-out / poomukham','Entrance foyer'],sp_liv:['Formal living','Family / informal living','Double-height living'],sp_din:['Separate formal dining','Breakfast counter / island'],seats:'8',sp_kit:['Work / wet kitchen','Pantry & store','Utility & wash area'],appl:['Hob & chimney','Built-in oven','Dishwasher','Double-door fridge','Water purifier'],sp_well:['Pooja / prayer room','Central courtyard (nadumuttam)','Home office / study','Yoga / meditation'],sp_serv:['Powder room','Laundry','Store room'],storage:['Full-height wardrobes','Linen & luggage store'],sp_out:['Landscaped garden','Kitchen garden','Terrace garden'],vehicles:'2 cars (1 SUV), 2 two-wheelers, EV charger'},c:{bed:4,kit:2,liv:2,din:1,cmn:1,car:2},beds:[{use:'Master bedroom',floor:'First',opts:['Attached bathroom','Walk-in dressing','Balcony'],note:'Morning light; view of the paddy fields'},{use:'Elders (ground floor)',floor:'Ground',opts:['Attached bathroom','Private courtyard'],note:'Step-free, close to the prayer room'},{use:'Children',floor:'First',opts:['Attached bathroom','Study desk'],note:'Daughter, 13'},{use:'Children',floor:'First',opts:['Attached bathroom','Study desk','Balcony'],note:'Son, 9'}]},
+5:{f:{h_ad:2,h_ch:2,h_el:1,h_pet:1,h_st:0,kids:'Meera 13, Arjun 9',guests:'Monthly',r_wake:'5:30',r_leave:'8:00',r_back:'18:30',r_sleep:'22:30',o_day:'Tea on the verandah at 6 while the house wakes up, then yoga. Weekday evenings are homework at the dining table and dinner together. Weekends are slow: long lunches with family and friends, gardening, reading in the afternoon.',acts:['cook','host','read','garden','yoga','pray'],o_cook:'Daily, elaborate Indian cooking',o_ent:'Small gatherings monthly',o_pray:'Daily pooja / prayer',o_wfh:'Sometimes',o_hobby:'Rahul’s vinyl records and a small library',o_priv:'4',o_light:'2',o_clim:'2',o_plan:'2',o_scale:'3',o_maint:'2',prio:['Natural light','Privacy','Low maintenance'],future:['Parents may move in','Age-friendly / step-free design']},mem:[{name:'Leela',rel:'Mother-in-law',age:'72',needs:'Knee trouble; ground-floor room near the prayer room',routine:'Up at 5, prayer at 6, evenings in the garden'}],bf:{b_name:'Studio Kora',b_users:'12 staff, 20 visitors',b_what:'A design studio for hospitality brands.',b_hours:'10:00 – 19:00',b_brand:'Warm, crafted, precise',prio:['Natural light','Space to entertain','Budget control']}},
+6:{f:{int:['Warm contemporary','Japandi'],kshape:'Island',kfin:['Wood veneer','Quartz / granite counters'],floor:['Athangudi tiles','Engineered wood','Kota / Jaisalmer stone'],ceil:'Exposed wood / rafters',lightm:'Warm & ambient',joinery:'Teak / hardwood',furn:'Mix of custom & bought',vastu:'Broadly follow',access:'Step-free ground floor',tech:['CCTV & video door phone','Split AC provision','EV charging'],green:['Solar PV','Rainwater harvesting','Passive cooling & cross-ventilation'],land:'Lush & tropical',q_feel:'Calm, earthy, open',q_arrive:'That they can slow down.',q_most:'The courtyard and the kitchen',q_mem:'A heritage homestay in Kumarakom: dark floors, bright courtyards, the sound of rain.',q_never:'Glossy tiles and dark corridors'}},
+7:{f:{budget:'₹2 – 5 crore',binc:['Construction','Interiors','Landscape'],spend:['Structure & quality','Kitchen','Windows & glazing'],fund:'Mix of both',start:'3 – 6 months',movein:'December 2027',permit:'Need your help',decide:'Anjali and Rahul together',ctime:'Weekdays after 7 pm',comm:['WhatsApp','Video call'],office:'Kochi',source:'Referral'}}};
+
+/* ---------- rendering ---------- */
+function fld(f){
+ if(f.show)SHOW[f.k]=f.show;
+ const sh=f.show?` data-show="${f.k}"`:'',r=isReq(f)?'<i class="req" title="Required"></i>':'',lab=`<span class="lb" id="lb-${f.k}">${esc(f.l)}${r}</span>`,hint=f.hint?`<span class="hint">${esc(f.hint)}</span>`:'';
+ switch(f.t){
+ case 'textarea':return `<label class="f full" id="w-${f.k}"${sh}>${lab}<textarea id="f-${f.k}" data-k="${f.k}" placeholder="${esc(f.ph||'')}"></textarea>${hint}<span class="msg"></span></label>`;
+ case 'chips':case 'icons':{const opts=val(f.opts);return `<div class="f full" id="w-${f.k}"${sh} role="group" aria-labelledby="lb-${f.k}">${lab}${hint}<div class="chips${f.cards?' big':''}${f.t==='icons'?' tiles':''}" data-chips="${f.k}" data-mode="${f.multi?'m':'1'}">${opts.map(o=>{const[v,sub]=Array.isArray(o)?o:[o];return f.t==='icons'?`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="false">${ico(v)}<span>${esc(sub)}</span></button>`:`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="false">${f.sw?`<i class="sw" style="background:${f.sw[v]}"></i>`:''}${sub?`<b>${esc(v)}</b><small>${esc(sub)}</small>`:esc(v)}</button>`}).join('')}</div><span class="msg"></span></div>`}
+ case 'rank':return `<div class="f full" id="w-${f.k}"${sh}>${lab}<div class="chips" data-rank="${f.k}">${f.opts.map(v=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="false"><span class="rk"></span>${esc(v)}</button>`).join('')}</div><span class="msg"></span></div>`;
+ case 'spec':return `<div class="f full" id="w-${f.k}" role="group" aria-labelledby="lb-${f.k}">${lab}<div class="spec"><span>${esc(f.a)}</span><div class="chips" data-chips="${f.k}" data-mode="1">${[1,2,3,4,5].map(n=>`<button type="button" class="chip" data-v="${n}" aria-pressed="false" aria-label="${n===1?f.a:n===5?f.b:'Position '+n+' of 5'}">${n}</button>`).join('')}</div><span>${esc(f.b)}</span></div></div>`;
+ case 'area':return `<div class="f" id="w-${f.k}">${lab}<div class="ar"><input id="f-area" data-k="area" type="number" inputmode="decimal" min="0" step="any" aria-labelledby="lb-area" placeholder="e.g. 12"><select id="f-area_u" data-k="area_u" aria-label="Unit">${Object.keys(UNITS).map(u=>`<option>${u}</option>`).join('')}</select></div><span class="hint" id="areaConv"></span><span class="msg"></span></div>`;
+ case 'select':return `<label class="f" id="w-${f.k}"${sh}>${lab}<select id="f-${f.k}" data-k="${f.k}">${f.opts.map(o=>`<option value="${esc(o)}">${o?esc(o):'Select'}</option>`).join('')}</select><span class="msg"></span></label>`;
+ case 'check':return `<label class="ck full" id="w-${f.k}"${sh}><input type="checkbox" id="f-${f.k}" data-k="${f.k}"><span>${esc(f.l)}</span></label>`;
+ case 'custom':return `<div class="full" id="c-${f.k}"${sh}></div>`;
+ default:return `<label class="f${f.full?' full':''}" id="w-${f.k}"${sh}>${lab}<input id="f-${f.k}" data-k="${f.k}" type="${f.t}"${f.t==='number'?' inputmode="numeric" min="0"':''}${f.ac?` autocomplete="${f.ac}"`:''} placeholder="${esc(f.ph||'')}">${hint}<span class="msg"></span></label>`;
+ }}
+const NUMW=['','I','II','III','IV','V','VI','VII','VIII'];
+function sectionHtml(s,i){
+ if(i===0)return `<section data-step="0"><div class="cover"><div><p class="cap">${esc(CONFIG.studio)}</p><h1 id="cvTitle">Client<br>Q&amp;A</h1><p class="lede">Every home we design begins with a conversation. These questions help us understand your site, your family and the way you live, so our very first sketch already feels like yours.</p><div class="acts"><button type="button" class="btn light" data-go="1">Begin the Q&amp;A →</button><button type="button" class="btn line" data-act="tour">Take the tour</button></div></div>
+ <figure>${elev({roof:'mixed',fl:2,w:150,proj:1,gbal:1,win:'rect',shade:1,e:['palmL','person','shrub'],dims:1},'#ece6dc','#c9a77a')}<figcaption><span>Front elevation, illustrative</span><span>1:100</span></figcaption></figure></div>
+ <div class="how"><div>${ico('answer')}<div class="serif">01</div><h3>Answer</h3><p>Eight short chapters, about 20 minutes. Save and return any time.</p></div><div>${ico('pdf')}<div class="serif">02</div><h3>Export</h3><p>Download your answers as a beautifully set PDF brief.</p></div><div>${ico('share')}<div class="serif">03</div><h3>Share</h3><p>Send the PDF to us on WhatsApp. We take it from there.</p></div></div>
+ <div class="journey"><p class="cap" style="color:var(--bronze)">From your answers to your home</p><ol><li><b>This Q&amp;A</b><span>You tell us your story</span></li><li><b>Brief meeting</b><span>We walk through it together</span></li><li><b>Concept</b><span>Sketches, massing, the big idea</span></li><li><b>Design development</b><span>Plans, materials, interiors</span></li><li><b>On site</b><span>We see it built</span></li></ol></div>
+ <div class="welcome-foot"><span>Studios in <b style="color:var(--ink)">${esc(CONFIG.offices)}</b></span><span>Answers stay on your device until you share the PDF.</span></div></section>`;
+ const head=`<header class="ch"><div class="num">${String(i).padStart(2,'0')}</div><div><p class="cap">Chapter ${NUMW[i]}</p><h1 id="t${i}">${esc(val(s.title))}</h1><p class="lede" id="l${i}">${esc(val(s.lede))}</p></div></header><div class="sample" id="smp${i}" hidden><span>Sample answers are filled in. Edit anything, or clear them.</span><button type="button" class="link" data-act="clearch">Clear this chapter</button></div>`;
+ if(i===8)return `<section data-step="8">${head}<div id="missing"></div><div class="export" id="exportBox"></div><div class="report" id="report"></div><div class="clear"><button type="button" class="link" data-act="clear">Clear all answers and start again</button></div></section>`;
+ return `<section data-step="${i}">${head}${s.blocks.map((b,bi)=>{if(b.show)SHOW['b'+i+'_'+bi]=b.show;return `<div class="blk"${b.show?` data-show="b${i}_${bi}"`:''}><div class="bh2">${b.h?`<h2>${esc(b.h)}</h2>`:''}${b.note?`<p class="note">${esc(b.note)}</p>`:''}</div><div class="grid">${b.fields.map(fld).join('')}</div></div>`}).join('')}</section>`;
+}
+const qa=(root,sel)=>[...(root.matches&&root.matches(sel)?[root]:[]),...root.querySelectorAll(sel)];
+function paintChips(box){const k=box.dataset.chips,m=box.dataset.mode==='m',v=S.f[k];box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(m?Array.isArray(v)&&v.includes(c.dataset.v):String(v??'')===c.dataset.v)))}
+function paintRank(box){const k=box.dataset.rank,v=Array.isArray(S.f[k])?S.f[k]:[];box.querySelectorAll('.chip').forEach(c=>{const ix=v.indexOf(c.dataset.v);c.setAttribute('aria-pressed',String(ix>-1));c.querySelector('.rk').textContent=ix>-1?(ix+1)+' ·':''})}
+function hydrate(root){qa(root,'[data-k]').forEach(el=>{const v=S.f[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});qa(root,'[data-chips]').forEach(paintChips);qa(root,'[data-rank]').forEach(paintRank)}
+function applyShow(){document.querySelectorAll('[data-show]').forEach(el=>{const fn=SHOW[el.dataset.show];if(fn)el.hidden=!fn()});const t5=$('#t5'),l5=$('#l5');if(t5){t5.textContent=val(STEPS[5].title);l5.textContent=val(STEPS[5].lede)}}
+function rerenderField(k){const w=$('#w-'+k);if(!w)return;w.outerHTML=fld(FIELDS[k]);hydrate($('#w-'+k))}
+
+/* styles */
+function renderStyles(){
+ const el=$('#c-styles');if(!el)return;const regs=[...new Set(STY.map(s=>s.r))];
+ const list=STY.filter(s=>s.r===UI.reg),groups=[...new Set(list.map(s=>s.g))];
+ el.innerHTML=`<div class="shortlist" aria-live="polite"><span class="lb" style="margin-right:8px">Your shortlist</span>${S.sty.length?S.sty.map((id,i)=>`<span class="pill"><i>${i+1}</i>${esc(sty(id).n)}<button type="button" data-act="unsel" data-id="${id}" aria-label="Remove ${esc(sty(id).n)}">×</button></span>`).join(''):'<span class="hint">Pick up to three. Your first choice is treated as your favourite.</span>'}<span class="msg" style="flex-basis:100%">Choose at least one style, or tick “Not sure yet” below.</span></div>
+ <div class="tabs" role="tablist">${regs.map(r=>`<button type="button" class="tab" role="tab" data-reg="${r}" aria-selected="${r===UI.reg}">${r==='Movements'?'Architectural movements':r}</button>`).join('')}</div>
+ ${groups.map(g=>`<h3 class="gh">${esc(g)}<small>${list.filter(s=>s.g===g).length} styles</small></h3><div class="sgrid">${list.filter(s=>s.g===g).map(s=>{const ix=S.sty.indexOf(s.id);return `<article class="sc${ix>-1?' sel':''}"><button type="button" class="pick" data-sty="${s.id}" aria-pressed="${ix>-1}"><span class="art">${artHtml(s)}</span><span class="sn">${esc(s.n)}</span><span class="sd">${esc(s.d)}</span><span class="tg">${esc(s.t)}</span></button><span class="rank">${ix>-1?ix+1:''}</span><a class="ref" href="${refUrl(s)}" target="_blank" rel="noopener noreferrer">See real examples <span aria-hidden="true">↗</span></a></article>`}).join('')}</div>`).join('')}`;
+}
+/* programme */
+const base=()=>{const a=+S.f.bua||(S.f.bua_adv?1500:0);if(!a)return null;return a>=1500?{bed:3,kit:2,liv:2,din:1}:{bed:2,kit:1,liv:1,din:1}};
+const minOf=k=>{const b=base();if(S.f.pmode===PM[0]&&b&&b[k]!=null)return b[k];return {bed:1,kit:1,liv:1,din:0,cmn:0,car:0}[k]};
+function applyBase(){const b=base();if(b&&S.f.pmode===PM[0])for(const k in b)S.c[k]=Math.max(S.c[k],b[k]);syncBeds()}
+function syncBeds(){const n=S.c.bed;while(S.beds.length<n){const i=S.beds.length;S.beds.push({use:i===0?'Master bedroom':i===1?'Parents':'Children',floor:'Any',opts:i===0?['Attached bathroom','Walk-in dressing']:['Attached bathroom'],note:''})}S.beds.length=n}
+function recHtml(){const b=base(),a=+S.f.bua;
+ if(!b)return `<p style="margin:0">Enter the built-up area above, or tick “Not sure”, to see the base programme we recommend.</p>`;
+ const sub=a?`For ${nf(a)} sq.ft`:'Assuming 1,500 sq.ft or more';
+ if(b.bed===3)return `<div class="rech"><b>Our base programme</b><span>${sub}</span></div><ul class="recl"><li><b>3</b>Bedrooms<i>minimum</i></li><li><b>2</b>Kitchens<i>main + work kitchen</i></li><li><b>2</b>Living rooms<i>formal + family</i></li><li><b>1</b>Dining hall<i>with the living</i></li></ul><p class="hint" style="margin:0">Every home of 1,500 sq.ft and above starts here. Add rooms below as your area allows.</p>`;
+ return `<div class="rech"><b>Compact home</b><span>${sub}</span></div><ul class="recl"><li><b>2</b>Bedrooms</li><li><b>1</b>Kitchen<i>with work area</i></li><li><b>1</b>Living room</li><li><b>1</b>Dining</li></ul><p class="hint" style="margin:0">Our full three-bedroom base starts at 1,500 sq.ft.</p>`}
+const has=(k,v)=>Array.isArray(S.f[k])&&S.f[k].includes(v);
+function areaNeed(){const c=S.c;let bed=0;S.beds.forEach((b,i)=>{bed+=(i===0?230:180)+(b.opts.includes('Walk-in dressing')?45:0)+(b.opts.includes('Balcony')?35:0)+(b.opts.includes('Suite with sitting lounge')?70:0)});
+ const kit=130+Math.max(0,c.kit-1)*70+c.din*160+(has('sp_kit','Pantry & store')?40:0)+(has('sp_kit','Utility & wash area')?50:0);
+ const liv=(c.liv?280:0)+Math.max(0,c.liv-1)*200+(has('sp_liv','Home theatre / media room')?220:0)+(has('sp_liv','Upper-floor lounge')?180:0)+(has('sp_liv','Bar / entertainment lounge')?120:0);
+ const EX={'Pooja / prayer room':40,'Central courtyard (nadumuttam)':120,'Home office / study':120,'Library / reading nook':80,'Gym':150,'Yoga / meditation':100,'Music / hobby room':120,'Kids’ play area':100,'Guest suite':230};
+ let ex=0;(S.f.sp_well||[]).forEach(v=>ex+=EX[v]||0);
+ const SV={'Powder room':30,'Staff room with toilet':110,'Driver’s room':90,'Laundry':50,'Store room':40,'Lift':50,'Inverter / generator room':30};
+ let sv=c.cmn*45;(S.f.sp_serv||[]).forEach(v=>sv+=SV[v]||0);if(has('sp_arr','Entrance foyer'))sv+=70;if(has('sp_arr','Sit-out / poomukham'))sv+=90;if(has('sp_arr','Verandah'))sv+=120;
+ const sub=bed+kit+liv+ex+sv,circ=Math.round(sub*.2);return {cats:[['Bedrooms',bed],['Kitchen & dining',kit],['Living',liv],['Wellbeing & extras',ex],['Services & arrival',sv],['Walls & circulation',circ]],total:sub+circ}}
+function areaHtml(){const n=areaNeed(),b=+S.f.bua,sh=[.9,.62,.42,.26,.14,.05];
+ let v='';if(b){const r=n.total/b;v=r<=.9?`A comfortable fit: about ${nf(n.total)} sq.ft of rooms in your ${nf(b)} sq.ft.`:r<=1.05?`A close fit: about ${nf(n.total)} sq.ft of rooms against your ${nf(b)} sq.ft.`:`Tight: your wish list needs about ${nf(n.total)} sq.ft, ${nf(n.total-b)} more than planned.`}else v=`Your wish list needs about ${nf(n.total)} sq.ft.`;
+ return `<div class="panel"><p class="cap" style="color:var(--bronze);margin:0">Area check · indicative</p><div class="verdict">${esc(v)}</div><div class="abar" role="img" aria-label="Area breakdown">${n.cats.map(([l,s],i)=>`<i style="width:${s/n.total*100}%;background:color-mix(in srgb,var(--ink) ${sh[i]*100}%,var(--sheet))" title="${l}: ${nf(s)} sq.ft"></i>`).join('')}</div><div class="leg">${n.cats.map(([l,s],i)=>`<span><i style="background:color-mix(in srgb,var(--ink) ${sh[i]*100}%,var(--sheet))"></i>${l} ${nf(s)}</span>`).join('')}</div></div>`}
+function renderProg(){const el=$('#c-resprog');if(!el)return;
+ el.innerHTML=`<div class="rec">${recHtml()}</div><div class="grid" style="margin-top:28px">${fld(PMODE)}</div><div class="ctrs" style="margin-top:22px">${CT.map(([k,l,h])=>`<div class="ctr"><span class="cl">${l}${h?`<small>${h}</small>`:''}</span><div class="cb"><button type="button" class="sq" data-ctr="${k}" data-d="-1" aria-label="Fewer ${l.toLowerCase()}"${S.c[k]<=minOf(k)?' disabled':''}>−</button><output aria-live="polite">${S.c[k]}</output><button type="button" class="sq" data-ctr="${k}" data-d="1" aria-label="More ${l.toLowerCase()}">+</button></div></div>`).join('')}</div>
+ <h3 class="gh">Bedrooms<small>Who each is for</small></h3><div class="beds">${S.beds.map((b,i)=>`<div class="bed"><div class="bhd"><b>Bedroom ${i+1}</b><select data-b="${i}" data-bk="use" aria-label="Bedroom ${i+1} is for">${USES.map(u=>`<option${u===b.use?' selected':''}>${u}</option>`).join('')}</select><select data-b="${i}" data-bk="floor" aria-label="Bedroom ${i+1} floor">${FLRS.map(u=>`<option value="${u}"${u===b.floor?' selected':''}>${u==='Any'?'Any floor':u+' floor'}</option>`).join('')}</select></div><div class="chips">${BOPT.map(o=>`<button type="button" class="chip" data-b="${i}" data-bo="${o}" aria-pressed="${b.opts.includes(o)}">${o}</button>`).join('')}</div><input data-b="${i}" data-bk="note" value="${esc(b.note)}" placeholder="Notes, e.g. morning light, space for a piano" aria-label="Bedroom ${i+1} notes"></div>`).join('')}</div>
+ <h3 class="gh">Spaces<small>Tap all that apply</small></h3><div class="grid">${RP.map(fld).join('')}</div><div id="areaChk" style="margin-top:30px">${areaHtml()}</div>`;
+ hydrate(el)}
+function refreshArea(){const a=$('#areaChk');if(a)a.innerHTML=areaHtml()}
+function renderCom(){const el=$('#c-comprog');if(!el)return;el.innerHTML=`<div class="grid">${comFields().map(fld).join('')}</div>`;hydrate(el)}
+function renderMem(){const el=$('#c-members_l');if(!el)return;
+ el.innerHTML=`<div class="mems">${S.mem.map((m,i)=>`<div class="mem"><div class="mh"><b>${esc(m.name)||'Family member '+(i+1)}</b><button type="button" class="link" data-act="rmMem" data-i="${i}">Remove</button></div><div class="grid">${[['name','Name'],['rel','Relationship'],['age','Age'],['needs','Special needs or preferences']].map(([k,l])=>`<label class="f"><span class="lb">${l}</span><input data-m="${i}" data-mk="${k}" value="${esc(m[k]||'')}"></label>`).join('')}<label class="f full"><span class="lb">Their typical day</span><textarea data-m="${i}" data-mk="routine">${esc(m.routine||'')}</textarea></label></div></div>`).join('')}</div><button type="button" class="btn ghost" data-act="addMem" style="margin-top:14px">+ Add family member</button>`}
+const HHK=[['h_ad','Adults','adult'],['h_ch','Children','child'],['h_el','Elders','elder'],['h_pet','Pets','pets'],['h_st','Live-in help','staff']];
+function renderHouse(){const el=$('#c-household');if(!el)return;const tot=HHK.filter(x=>x[0]!=='h_pet').reduce((s,x)=>s+(+S.f[x[0]]||0),0);
+ el.innerHTML=`<div class="hh">${HHK.map(([k,l,ic])=>{const n=+S.f[k]||0;return `<div class="ctr" id="w-${k}"><span class="cl">${l}${k==='h_ad'?'<i class="req"></i>':''}</span><div class="figs">${Array.from({length:Math.min(n,8)},()=>ico(ic)).join('')}</div><div class="cb"><button type="button" class="sq" data-num="${k}" data-d="-1" aria-label="Fewer ${l.toLowerCase()}"${n<=0?' disabled':''}>−</button><output>${n}</output><button type="button" class="sq" data-num="${k}" data-d="1" aria-label="More ${l.toLowerCase()}">+</button></div></div>`}).join('')}</div><p class="hint" style="margin:10px 0 0">${tot?`${tot} ${tot===1?'person':'people'} will live here.`:'Tap + to build your household.'}</p><span class="msg">Add at least one adult.</span>`}
+const hrs=t=>{if(!t||t==='Home all day')return null;const[h,m]=t.split(':').map(Number);return h+(m||0)/60};
+function renderRhythm(){const el=$('#c-rhythm');if(!el)return;const wk=hrs(S.f.r_wake),sl0=hrs(S.f.r_sleep),lv=hrs(S.f.r_leave),bk=hrs(S.f.r_back);
+ if(wk==null||sl0==null){el.innerHTML=`<div class="panel"><p class="hint" style="margin:0">Choose when you wake and sleep to see your day drawn.</p></div>`;return}
+ const sl=sl0<12?sl0+24:sl0,pc=h=>Math.max(0,Math.min(100,h/24*100));let seg=`<i class="sl" style="left:0;width:${pc(wk)}%"></i><i class="sl" style="left:${pc(sl)}%;width:${100-pc(sl)}%"></i>`;
+ let away=0;if(lv!=null&&bk!=null&&bk>lv){away=bk-lv;seg+=`<i class="hm" style="left:${pc(wk)}%;width:${pc(lv)-pc(wk)}%"></i><i class="aw" style="left:${pc(lv)}%;width:${pc(bk)-pc(lv)}%"></i><i class="hm" style="left:${pc(bk)}%;width:${pc(Math.min(sl,24))-pc(bk)}%"></i>`}else seg+=`<i class="hm" style="left:${pc(wk)}%;width:${pc(Math.min(sl,24))-pc(wk)}%"></i>`;
+ const awake=sl-wk,home=awake-away;
+ el.innerHTML=`<div class="panel rhythm"><p class="cap" style="color:var(--bronze);margin:0">Your weekday</p><div class="rbar" role="img" aria-label="Day timeline">${seg}</div><div class="rticks"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div class="leg" style="margin-top:12px"><span><i style="background:var(--bronze)"></i>At home, awake</span><span><i style="background:var(--line)"></i>Away</span><span><i style="background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 4px)"></i>Asleep</span></div><div class="rsum"><div><b>${+home.toFixed(1)}</b><span>waking hours at home</span></div><div><b>${+awake.toFixed(1)}</b><span>hours awake</span></div>${away?`<div><b>${+away.toFixed(1)}</b><span>hours away</span></div>`:''}</div></div>`}
+function renderPlot(){const el=$('#c-plot');if(!el)return;const rd=S.f.road||[],sa=areaSqft();
+ const band=(side)=>{const on=rd.includes(side);if(!on)return'';const m={North:[30,6,140,14],South:[30,180,140,14],West:[6,30,14,140],East:[180,30,14,140]}[side];return `<rect x="${m[0]}" y="${m[1]}" width="${m[2]}" height="${m[3]}" fill="currentColor" fill-opacity=".14"/><text x="${m[0]+m[2]/2}" y="${m[1]+m[3]/2+3.5}" text-anchor="middle" font-size="10" fill="currentColor" letter-spacing="2" ${side==='East'||side==='West'?`transform="rotate(-90 ${m[0]+m[2]/2} ${m[1]+m[3]/2})"`:''}>ROAD</text>`};
+ el.innerHTML=`<div class="panel plot"><svg viewBox="0 0 200 200" aria-hidden="true">${['North','South','East','West'].map(band).join('')}<rect x="30" y="30" width="140" height="140" fill="currentColor" fill-opacity=".03" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 3"/><rect x="58" y="62" width="84" height="74" fill="url(#ph)" stroke="currentColor" stroke-width=".8"/><defs><pattern id="ph" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="currentColor" stroke-width=".6" opacity=".4"/></pattern></defs><path d="M186 22V4M186 4l-4 7h8z" stroke="currentColor" fill="currentColor"/><text x="186" y="34" text-anchor="middle" font-size="11" fill="currentColor">N</text></svg><div><p class="cap" style="color:var(--bronze);margin:0 0 6px">Your plot</p><div class="verdict" style="margin:0">${sa?`${nf(sa)} sq.ft`:'Add the site area'}</div><p class="hint" style="margin:6px 0 0">${esc([S.f.dims,rd.length?`Road on the ${rd.join(' & ').toLowerCase()}${S.f.roadw?` (${S.f.roadw})`:''}`:'Choose the road side above'].filter(Boolean).join(' · '))}</p><p class="hint" style="margin:6px 0 0">The hatched block is only a placeholder for the house; setbacks are worked out at concept stage.</p></div></div>`}
+function updateAreaInfo(){
+ const c=$('#areaConv');if(c)c.textContent=S.f.area?`≈ ${nf(areaSqft())} sq.ft`+(S.f.area_u!=='cents'?` · ${(areaSqft()/435.6).toFixed(1)} cents`:''):'Use the unit on your documents: cents, sq.ft, grounds, guntha…';
+ const el=$('#c-buaInfo');if(el){const b=+S.f.bua,fi=FLO.indexOf(S.f.floors)+1,sa=areaSqft();let t='';
+  if(b&&fi&&sa){const pf=b/fi,cov=pf/sa*100;t=`Spread over ${S.f.floors==='Ground only'?'a single floor':S.f.floors}, that is about ${nf(pf)} sq.ft per floor, roughly ${Math.round(cov)}% of your site.`+(cov>65?' That is tight; we may suggest another floor or a smaller footprint.':'')}
+  else if(b&&sa)t=`${nf(b)} sq.ft built-up on a ${nf(sa)} sq.ft site. Choose the number of floors to see the footprint.`;
+  el.innerHTML=t?`<div class="info">${esc(t)}</div>`:''}
+ renderPlot()}
+
+/* ---------- validation ---------- */
+function missing(i){const s=STEPS[i];if(!s||!s.blocks)return[];const out=[];
+ s.blocks.forEach(b=>{if(b.show&&!b.show())return;b.fields.forEach(f=>{if(f.show&&!f.show())return;let bad=false;
+  if(f.t==='custom'){if(f.k==='styles')bad=!S.sty.length&&!S.f.sty_unsure;if(f.k==='household')bad=!(+S.f.h_ad>0)?'Add at least one adult':false}
+  else if(isReq(f)&&empty(S.f[f.k]))bad='Required';
+  else if(f.t==='email'&&S.f[f.k]&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.f[f.k]))bad='Please check this email address';
+  if(bad)out.push({k:f.k,l:f.l||'Household',m:typeof bad==='string'?bad:'Required',i})})});return out}
+function check(i){document.querySelectorAll(`section[data-step="${i}"] .bad`).forEach(e=>e.classList.remove('bad'));const m=missing(i);
+ m.forEach(x=>{const w=$('#w-'+x.k)||$('#c-'+x.k);if(w){w.classList.add('bad');const ms=w.querySelector('.msg');if(ms&&!['styles','household'].includes(x.k))ms.textContent=x.m}});
+ if(m.length){const w=$('#w-'+m[0].k)||$('#c-'+m[0].k);if(w){w.scrollIntoView({block:'center',behavior:'smooth'});const fe=w.querySelector('input,textarea,select');fe&&fe.focus({preventScroll:true})}toast(m.length===1?'One answer is needed before you continue.':`${m.length} answers are needed before you continue.`)}
+ return !m.length}
+
+/* ---------- navigation ---------- */
+const CHEER={1:'Lovely. Now, the project itself.',2:'Next, the fun part: design languages.',3:'Beautiful choices. Now the rooms.',4:'The programme is taking shape.',5:'Thank you for letting us into your day.',6:'Almost there. Budget and timeline.',7:'All done. Review and send your brief.'};
+function stepItems(){return STEPS.map((s,i)=>`<li><button type="button" data-go="${i}" class="${i===S.step?'cur':''}${S.done.includes(i)?' done':''}"${i===S.step?' aria-current="step"':''}><span class="n">${i?String(i).padStart(2,'0'):'—'}</span><span>${s.nav}</span><svg class="tk" viewBox="0 0 14 14"><path d="M2 7.4l3 3L12 3.6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></li>`).join('')}
+function paintRail(){
+ $('#stepList').innerHTML=stepItems();
+ const pct=Math.round([1,2,3,4,5,6,7].filter(i=>S.done.includes(i)).length/7*100);$('#barFill').style.width=pct+'%';$('#progTxt').textContent=pct+'% complete';$('#refTxt').textContent=S.ref;
+ $('#where').innerHTML=`<span class="mob">${wm()}</span><span class="dsk">${S.step===0?'<b>Client Q&amp;A</b>':`Chapter ${String(S.step).padStart(2,'0')} · <b>${esc(STEPS[S.step].nav)}</b>`}</span>`;
+ $('#fillBtn').hidden=!(S.step>=1&&S.step<=7)}
+function goto(i,noScroll){S.step=i;document.querySelectorAll('section[data-step]').forEach(s=>s.classList.toggle('on',+s.dataset.step===i));
+ if(i===3)renderStyles();if(i===5){renderHouse();renderRhythm()}if(i===8)renderReview();
+ const sm=$('#smp'+i);if(sm)sm.hidden=!S.smp.includes(i);
+ $('#back').hidden=i===0;$('#next').hidden=i===8;$('#next').textContent=i===0?'Begin →':i===7?'Review my answers →':'Continue →';$('#nav').style.display=i===0?'none':'';
+ paintRail();save();if(!noScroll)window.scrollTo({top:0});
+ if(i===8&&!S.xtoured)setTimeout(()=>startTour(XTOUR,()=>{S.xtoured=true;save()}),700)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').textContent='Saved on this device · '+S.ref}catch(e){}}
+
+/* ---------- review / export ---------- */
+const scaleTxt=(f,v)=>v===3?`Balanced between ${f.a.toLowerCase()} and ${f.b.toLowerCase()}`:(v===1||v===5?'Strongly ':'Leaning ')+(v<3?f.a:f.b).toLowerCase();
+function fmt(f){const v=S.f[f.k];
+ if(f.k==='bua_adv')return'';if(f.t==='check')return v?'Yes':'';
+ if(f.k==='bua')return v?`${nf(+v)} sq.ft`:(S.f.bua_adv?'Architect to advise':'');
+ if(f.t==='area')return v?`${v} ${S.f.area_u} (≈ ${nf(areaSqft())} sq.ft)`:'';
+ if(f.t==='spec')return v?scaleTxt(f,+v):'';
+ if(f.t==='icons')return Array.isArray(v)?v.map(x=>(ACTS.find(a=>a[0]===x)||[0,x])[1]).join(', '):'';
+ if(f.t==='rank')return Array.isArray(v)?v.map((x,i)=>`${i+1}. ${x}`).join('   '):'';
+ if(Array.isArray(v))return v.join(', ');return String(v??'').trim()}
+const CROWS={
+ styles:()=>S.sty.length?[['Style shortlist',S.sty.map((id,i)=>`${i+1}. ${sty(id).n} (${sty(id).g})`).join('\n')]]:[],
+ resprog:()=>{const c=S.c,n=areaNeed();return [['Planning approach',S.f.pmode||''],['Room count',`${c.bed} bedrooms · ${c.kit} kitchen${c.kit>1?'s':''} · ${c.liv} living · ${c.din} dining / hall · ${c.cmn} common toilet${c.cmn===1?'':'s'} · ${c.car} car parking`],...S.beds.map((b,i)=>[`Bedroom ${i+1}`,`${b.use}, ${b.floor==='Any'?'any floor':b.floor.toLowerCase()+' floor'}${b.opts.length?': '+b.opts.join(', '):''}${b.note?`. ${b.note}`:''}`]),...rowsOf(RP),['Area check (indicative)',`About ${nf(n.total)} sq.ft of rooms`+(S.f.bua?` against ${nf(+S.f.bua)} sq.ft planned`:'')]]},
+ comprog:()=>rowsOf(comFields()),
+ household:()=>{const SG={h_ad:'adult',h_ch:'child',h_el:'elder',h_pet:'pet',h_st:'live-in help'},PL={h_ad:'adults',h_ch:'children',h_el:'elders',h_pet:'pets',h_st:'live-in help'};const t=HHK.map(([k])=>{const n=+S.f[k]||0;return n?`${n} ${n===1?SG[k]:PL[k]}`:''}).filter(Boolean).join(', ');return t?[['Household',t]]:[]},
+ rhythm:()=>{const r=[S.f.r_wake&&`wakes ${S.f.r_wake}`,S.f.r_leave&&(S.f.r_leave==='Home all day'?'home all day':`leaves ${S.f.r_leave}`),S.f.r_back&&S.f.r_leave!=='Home all day'&&`back ${S.f.r_back}`,S.f.r_sleep&&`sleeps ${S.f.r_sleep}`].filter(Boolean);return r.length?[['Weekday rhythm',r.join(', ')]]:[]},
+ members_l:()=>S.mem.filter(m=>Object.values(m).some(Boolean)).map((m,i)=>[`Family member ${i+1}`,[m.name,m.rel,m.age&&'age '+m.age,m.needs,m.routine].filter(Boolean).join(' · ')])};
+function rowsOf(fields){return fields.flatMap(f=>{if(f.show&&!f.show())return[];if(f.t==='custom')return CROWS[f.k]?CROWS[f.k]():[];const v=fmt(f);return v?[[f.l,v]]:[]})}
+function collect(){return STEPS.slice(1,8).map((s,ix)=>{const i=ix+1,rows=[];s.blocks.forEach(b=>{if(b.show&&!b.show())return;const r=rowsOf(b.fields);if(r.length){if(b.h)rows.push(['#',b.h]);rows.push(...r)}});return {i,title:i===5?val(s.title):val(s.title),rows}}).filter(x=>x.rows.length)}
+const dateStr=()=>new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+const where=()=>[S.f.town,S.f.state].filter(Boolean).join(', ');
+const DLI='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"/></svg>';
+const waNum=()=>CONFIG.whatsapp.replace(/\D/g,'');
+const waMsg=()=>`Hello ${CONFIG.studio}, I have completed the Client Q&A (Ref ${S.ref}). Attaching my PDF brief here. ${S.f.name||''}`.trim();
+const waUrl=()=>waNum()?`https://wa.me/${waNum()}?text=${encodeURIComponent(waMsg())}`:`https://wa.me/?text=${encodeURIComponent(waMsg())}`;
+function renderReview(){
+ const all=[];for(let i=1;i<8;i++)all.push(...missing(i));
+ $('#missing').innerHTML=all.length?`<div class="miss"><b>${all.length} required answer${all.length>1?'s are':' is'} still missing</b><ul>${all.slice(0,8).map(x=>`<li>${esc(x.l)} · <button type="button" class="link" data-go="${x.i}">Go to ${esc(STEPS[x.i].nav)}</button></li>`).join('')}</ul></div>`:'';
+ $('#exportBox').innerHTML=`<p class="cap" style="color:#c9a77a;margin:0 0 10px">Export &amp; share</p><h2>Two taps and your brief is with us.</h2><div class="xsteps"><div><div class="serif">01</div><p>Download your answers as a PDF brief.</p><button type="button" class="btn light" id="pdfBtn" data-act="pdf">${DLI}Download PDF</button></div><div><div class="serif">02</div><p>Share it with ${esc(CONFIG.studio)} on WhatsApp${waNum()?` (+${esc(waNum())})`:''}. Attach the PDF to the message.</p><a class="btn light" id="waBtn" href="${waUrl()}" target="_blank" rel="noopener noreferrer" data-act="wa">${ico('share')}Share on WhatsApp</a></div><div><div class="serif">03</div><p>We study your brief and get in touch to set up your first meeting.</p><button type="button" class="btn line" data-act="tourx">Show me how</button></div></div><div class="alt"><span>Other ways:</span>${standalone?'<button type="button" data-act="print">Print</button>':''}<button type="button" data-act="copy">Copy as text</button>${CONFIG.email?`<a href="mailto:${esc(CONFIG.email)}?subject=${encodeURIComponent('Client Q&A '+S.ref)}" style="color:var(--bone)">Email ${esc(CONFIG.email)}</a>`:''}</div>`;
+ const secs=collect();
+ $('#report').innerHTML=`<div class="rp-head"><div><p class="cap" style="color:var(--bronze);margin:0 0 10px">${esc(CONFIG.studio)}</p><h2>Client Q&amp;A</h2><p class="hint" style="margin:10px 0 0">${esc([S.f.name,S.f.pname,S.f.psub||S.f.ptype,where()].filter(Boolean).join(' · '))}</p></div><div class="rp-meta">${esc(S.ref)}<br>${dateStr()}</div></div>
+ ${S.sty.length?`<div class="rp-sty">${S.sty.map((id,i)=>`<figure><div class="art">${artHtml(sty(id))}</div><figcaption>${i+1}. ${esc(sty(id).n)}</figcaption></figure>`).join('')}</div>`:''}
+ ${secs.length?secs.map(s=>`<section class="rs"><div class="rsh"><h2><span>${String(s.i).padStart(2,'0')}</span>${esc(s.title)}</h2><button type="button" class="link" data-go="${s.i}">Edit</button></div><dl>${s.rows.map(([k,v])=>k==='#'?`<dt class="sub">${esc(v)}</dt>`:`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>`).join(''):'<p class="hint" style="margin-top:24px">Nothing filled in yet. Tip: try Autofill on any chapter to see an example.</p>'}
+ <div class="sign"><div>Client signature</div><div>Date</div></div>`}
+const T8=s=>String(s??'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/₹/g,'Rs ').replace(/≈/g,'~').replace(/…/g,'...').replace(/[↗→]/g,'').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g,'?');
+function imgPng(src,wd,ht,bg){return new Promise(res=>{const img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=wd;c.height=ht;const x=c.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,wd,ht)}const r=Math.min(wd/img.width,ht/img.height);x.drawImage(img,(wd-img.width*r)/2,(ht-img.height*r)/2,img.width*r,img.height*r);res(c.toDataURL('image/png'))}catch(e){res(null)}};img.onerror=()=>res(null);img.src=src})}
+const svgPng=s=>imgPng('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(elev({...s.p,size:'width="960" height="568"'},'#1b1a18','#a77b4f')),960,568,'#ffffff');
+async function makePdf(){
+ const {jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),W=210,Mg=18,CW=W-2*Mg,KW=56;let y=0;
+ const NO=[18,18,17],BZ=[138,106,68],INK=[22,22,20],MU=[110,106,98],LN=[226,221,212],BO=[236,230,220];
+ const ensure=h=>{if(y+h>274){d.addPage();y=24}};
+ d.setFillColor(...NO);d.rect(0,0,W,46,'F');
+ const lg=CONFIG.logo?await imgPng(CONFIG.logo,600,200,null):null;
+ if(lg)d.addImage(lg,'PNG',Mg,9,36,12);else{d.setTextColor(...BO);d.setFont('times','normal');d.setFontSize(26);d.text('DNA',Mg,19,{charSpace:1.6});d.setFont('helvetica','normal');d.setFontSize(6.2);d.text('ARCHITECTS + PARTNERS',Mg,24.5,{charSpace:1.4})}
+ d.setTextColor(...BO);d.setFont('times','normal');d.setFontSize(28);d.text('Client Q&A',Mg,39);
+ d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(201,167,122);d.text(S.ref,W-Mg,15,{align:'right',charSpace:.6});d.setTextColor(...BO);d.text(T8(dateStr()).toUpperCase(),W-Mg,20,{align:'right',charSpace:.6});d.text(T8(CONFIG.offices).toUpperCase(),W-Mg,39,{align:'right',charSpace:.6});
+ y=60;d.setTextColor(...INK);d.setFont('times','normal');d.setFontSize(22);d.text(T8(S.f.name||'Client'),Mg,y);y+=7;
+ d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(...MU);const sl=d.splitTextToSize(T8([S.f.pname,S.f.psub||S.f.ptype,where()].filter(Boolean).join('   |   ')),CW);d.text(sl,Mg,y);y+=sl.length*4.4+7;
+ if(S.sty.length){d.setFontSize(7);d.setTextColor(...BZ);d.text('DESIGN LANGUAGE SHORTLIST',Mg,y,{charSpace:.8});y+=4;const gw=(CW-8)/3,gh=gw*142/240;for(let i=0;i<S.sty.length;i++){const s=sty(S.sty[i]),png=await svgPng(s),x=Mg+i*(gw+4);if(png)d.addImage(png,'PNG',x,y,gw,gh);d.setDrawColor(...LN);d.setLineWidth(.2);d.rect(x,y,gw,gh);d.setFont('times','normal');d.setFontSize(11);d.setTextColor(...INK);d.text(d.splitTextToSize(T8(`${i+1}. ${s.n}`),gw),x,y+gh+5)}y+=gh+15}
+ for(const s of collect()){ensure(22);y+=3;d.setFont('times','normal');d.setFontSize(10);d.setTextColor(...BZ);d.text(String(s.i).padStart(2,'0'),Mg,y);d.setFontSize(17);d.setTextColor(...INK);d.text(T8(s.title),Mg+9,y);y+=3;d.setDrawColor(...INK);d.setLineWidth(.35);d.line(Mg,y,W-Mg,y);y+=6;
+  for(const [k,v] of s.rows){
+   if(k==='#'){ensure(14);y+=2;d.setFont('times','italic');d.setFontSize(12);d.setTextColor(...INK);d.text(T8(v),Mg,y);y+=5.5;continue}
+   d.setFont('helvetica','normal');d.setFontSize(6.9);const kl=d.splitTextToSize(T8(k).toUpperCase(),KW-16);d.setFontSize(9.4);const vl=d.splitTextToSize(T8(v),CW-KW);
+   const hh=Math.max((kl.length-1)*3.3,(vl.length-1)*4.2);ensure(hh+7);
+   d.setFontSize(6.9);d.setTextColor(...MU);d.text(kl,Mg,y-.4,{lineHeightFactor:1.35,charSpace:.35});d.setFontSize(9.4);d.setTextColor(...INK);d.text(vl,Mg+KW,y,{lineHeightFactor:1.27});
+   y+=hh+2.4;d.setDrawColor(...LN);d.setLineWidth(.15);d.line(Mg,y,W-Mg,y);y+=4.6}
+  y+=4}
+ ensure(40);y+=6;d.setFont('helvetica','normal');d.setFontSize(8.6);d.setTextColor(...MU);const dc=d.splitTextToSize('I confirm that the information above is accurate to the best of my knowledge and may be used by '+T8(CONFIG.studio)+' to prepare design proposals.',CW);d.text(dc,Mg,y);y+=dc.length*4+18;
+ d.setDrawColor(...INK);d.setLineWidth(.3);d.line(Mg,y,Mg+80,y);d.line(W-Mg-50,y,W-Mg,y);y+=4.5;d.setFontSize(6.9);d.text('CLIENT SIGNATURE',Mg,y,{charSpace:.6});d.text('DATE',W-Mg-50,y,{charSpace:.6});
+ const n=d.getNumberOfPages();for(let pg=1;pg<=n;pg++){d.setPage(pg);d.setDrawColor(...LN);d.setLineWidth(.2);d.line(Mg,283,W-Mg,283);d.setFontSize(6.8);d.setTextColor(...MU);d.text(T8(`${CONFIG.studio}  ·  Client Q&A  ·  ${S.ref}`).toUpperCase(),Mg,288,{charSpace:.5});d.text(`${pg} / ${n}`,W-Mg,288,{align:'right'})}
+ return d}
+let DL=null;try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr&&pr.then)pr.then(x=>{DL=x}).catch(()=>{})}catch(e){}
+const slug=s=>String(s).trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'Client';
+const pdfName=()=>`DNA-Client-QA-${slug(S.f.name||'Client')}-${S.ref}.pdf`;
+let lastPdf=null;
+async function buildPdf(){if(!window.jspdf){toast('The PDF tool is still loading. Check your internet connection and try again.');return null}const d=await makePdf();lastPdf=d.output('blob');return d}
+async function doPdf(btn){const old=btn.innerHTML;btn.disabled=true;btn.textContent='Preparing…';
+ try{const d=await buildPdf();if(d){const fn=pdfName();
+  if(DL){try{await DL.save({filename:fn,data:lastPdf});toast('PDF saved. Now tap Share on WhatsApp.')}catch(e){toast(e&&e.code==='declined'?'Download cancelled.':'This viewer could not save the file. Open the page in a browser and try again.')}}
+  else{d.save(fn);toast('PDF downloaded. Now tap Share on WhatsApp.')}}}
+ catch(e){console.error(e);toast('Something went wrong while making the PDF. Please try again.')}
+ btn.disabled=false;btn.innerHTML=old}
+async function canShareFile(){try{return standalone&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]})}catch(e){return false}}
+function plainText(){return [`${CONFIG.studio} · Client Q&A`,`${S.ref} · ${dateStr()}`,...(S.sty.length?['STYLE SHORTLIST\n'+S.sty.map((id,i)=>`${i+1}. ${sty(id).n}`).join('\n')]:[]),...collect().map(s=>s.title.toUpperCase()+'\n'+s.rows.map(([k,v])=>k==='#'?`\n${v}`:`${k}: ${v}`).join('\n'))].join('\n\n')}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3600)}
+
+/* ---------- help drawer ---------- */
+function openDrawer(kind){const h=HELP[S.step]||HELP[0];
+ if(kind==='menu'){$('#dTitle').textContent='Chapters';$('#dBody').innerHTML=`<div style="margin-bottom:22px">${wm().replace('class="wm"','class="wm" style="color:var(--ink)"')}</div><ol class="mnav">${STEPS.map((s,i)=>`<li><button type="button" data-go="${i}" class="${i===S.step?'cur':''}"><span class="n">${i?String(i).padStart(2,'0'):'—'}</span>${s.nav}${S.done.includes(i)?' <span style="color:var(--bronze)">✓</span>':''}</button></li>`).join('')}</ol><p class="hint" style="margin-top:22px">Studios · ${esc(CONFIG.offices)}</p>`;$('#dActs').innerHTML=`<button type="button" class="btn ghost" data-act="tour">Take the tour</button>`}
+ else{$('#dTitle').textContent='Help';$('#dBody').innerHTML=`<p class="cap" style="color:var(--bronze);margin:0">${S.step?'Chapter '+String(S.step).padStart(2,'0'):'Getting started'}</p><h2>${esc(h.t)}</h2><ol>${h.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="why"><b>Why we ask.</b> ${esc(h.why)}</div>`;
+  $('#dActs').innerHTML=`${S.step>=1&&S.step<=7?`<button type="button" class="btn" data-act="fill">Autofill this chapter with a sample</button>`:''}<button type="button" class="btn ghost" data-act="tour">Replay the tour</button>${S.step!==8?`<button type="button" class="btn ghost" data-act="tourx">How to export &amp; share</button>`:''}`}
+ $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');setTimeout(()=>$('#drawer [data-act="close"]').focus(),50)}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on')}
+
+/* ---------- autofill ---------- */
+function chapterKeys(i){const ks=new Set();(STEPS[i].blocks||[]).forEach(b=>b.fields.forEach(f=>{ks.add(f.k);if(f.k==='area')ks.add('area_u')}));if(i===4){RP.forEach(f=>ks.add(f.k));ks.add('pmode');Object.values(COMP).forEach(c=>c.n.forEach(n=>ks.add(n[1])));ks.add('c_sp');ks.add('c_other')}if(i===5)HHK.forEach(h=>ks.add(h[0]));return [...ks]}
+function fillChapter(i){const sm=SAMPLE[i];if(!sm)return;
+ if(i===4&&!isRes()){Object.assign(S.f,{bua:'4000',floors:'G + 1'});}else Object.assign(S.f,JSON.parse(JSON.stringify(sm.f||{})));
+ if(i===5&&!isRes())Object.assign(S.f,sm.bf);
+ if(sm.sty)S.sty=sm.sty.slice();if(sm.c&&isRes())S.c={...sm.c};if(sm.beds&&isRes())S.beds=JSON.parse(JSON.stringify(sm.beds));if(sm.mem&&isRes())S.mem=JSON.parse(JSON.stringify(sm.mem));
+ if(i===2){S.f.psub=S.f.psub||''}
+ if(!S.smp.includes(i))S.smp.push(i);rebuild(i);toast('Sample answers filled in. Edit anything, or clear the chapter.')}
+function clearChapter(i){chapterKeys(i).forEach(k=>{delete S.f[k]});if(i===1)S.f.area_u='sq.ft';if(i===3)S.sty=[];if(i===4){S.c=FRESH().c;S.beds=[];S.f.pmode=PM[0];applyBase()}if(i===5)S.mem=[];S.smp=S.smp.filter(x=>x!==i);S.done=S.done.filter(x=>x!==i);rebuild(i);toast('Chapter cleared.')}
+function rebuild(i){syncBeds();$('#stage').innerHTML=STEPS.map(sectionHtml).join('');renderAll();goto(i,true)}
+function renderAll(){renderStyles();renderProg();renderCom();renderMem();renderHouse();renderRhythm();hydrate(document);applyShow();updateAreaInfo()}
+
+/* ---------- tour ---------- */
+const TOUR=[
+ {step:0,sel:['#cvTitle'],t:'Welcome to your Client Q&A',d:'A short, guided conversation about your site, your family and the way you live. About 20 minutes.'},
+ {step:0,sel:['#stepList','#menuBtn'],t:'Eight chapters',d:'Move between chapters any time. Every answer saves on this device as you go.'},
+ {step:1,sel:['#helpBtn'],t:'Help on every chapter',d:'Unsure what something means? Open Help for tips and the reason we ask each question.'},
+ {step:1,sel:['#fillBtn'],t:'Autofill with a sample',d:'Curious how a finished chapter looks? Autofill fills in a sample you can edit, or remove with Clear this chapter.'},
+ {step:1,sel:['#w-name'],t:'Required answers',d:'A small bronze square marks what we need. We point out anything missing before you move on.'},
+ {step:1,sel:['#next'],t:'Continue',d:'Go chapter by chapter. Back takes you to the previous one; nothing is lost.'},
+ {step:1,sel:['#stepList [data-go="8"]','#menuBtn'],t:'At the end: export & share',d:'Open Review & send, tap Download PDF, then Share on WhatsApp. That is all.'}];
+const XTOUR=[
+ {step:8,sel:['#pdfBtn'],t:'Step 1 · Download PDF',d:'Creates your brief as a PDF. On a phone it may open a preview first: use Save or Share from there.'},
+ {step:8,sel:['#waBtn'],t:'Step 2 · Share on WhatsApp',d:'Opens WhatsApp with a message ready. Attach the PDF you just downloaded and send it to us.'},
+ {step:8,sel:['#report'],t:'Check before you send',d:'Your full brief is set out here. Tap Edit beside any chapter to change an answer.'}];
+let TR=null;
+function vis(el){if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'}
+function startTour(list,onEnd){closeDrawer();$('#toast').classList.remove('on');TR={list,i:0,onEnd,from:S.step};$('#tour').hidden=false;showTour()}
+function showTour(){const st=TR.list[TR.i];if(S.step!==st.step)goto(st.step,true);
+ setTimeout(()=>{const el=st.sel.map(s=>document.querySelector(s)).find(vis);const hole=$('#hole'),card=$('#tcard');
+  if(el){el.scrollIntoView({block:'center',behavior:'instant'});}
+  setTimeout(()=>{const r=el?el.getBoundingClientRect():{left:window.innerWidth/2,top:window.innerHeight/2,width:0,height:0,bottom:window.innerHeight/2,right:window.innerWidth/2};
+   Object.assign(hole.style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
+   card.innerHTML=`<p class="cap">${TR.i+1} of ${TR.list.length}</p><h3>${esc(st.t)}</h3><p>${esc(st.d)}</p><div class="row"><button type="button" class="link" data-tour="skip">Skip tour</button><span style="display:flex;gap:8px">${TR.i?'<button type="button" class="btn ghost" data-tour="prev">Back</button>':''}<button type="button" class="btn" data-tour="next">${TR.i===TR.list.length-1?'Got it':'Next'}</button></span></div>`;
+   if(window.innerWidth>700){const cw=Math.min(360,window.innerWidth-32);let left=Math.min(Math.max(16,r.left),window.innerWidth-cw-16),top=r.bottom+18;if(top+230>window.innerHeight)top=Math.max(16,r.top-250);if(r.width>window.innerWidth*.5&&r.height>window.innerHeight*.5){top=window.innerHeight-260;left=window.innerWidth-cw-24}card.style.left=left+'px';card.style.top=top+'px'}
+   card.querySelector('[data-tour="next"]').focus({preventScroll:true})},60)},120)}
+function endTour(){$('#tour').hidden=true;const cb=TR&&TR.onEnd;TR=null;cb&&cb()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(TR)endTour();else closeDrawer()}});
+window.addEventListener('resize',()=>{if(TR)showTour();paintRail()});
+
+/* ---------- events ---------- */
+function onChange(k){
+ save();const w=$('#w-'+k);w&&w.classList.remove('bad');
+ if(k==='ptype'){S.f.psub='';rerenderField('psub');renderCom()}
+ if(k==='bua'||k==='bua_adv'||k==='pmode'){applyBase();renderProg()}
+ if(['bua','bua_adv','floors','area','area_u','road','roadw','dims'].includes(k))updateAreaInfo();
+ if(['sp_well','sp_serv','sp_arr','sp_liv','sp_kit'].includes(k))refreshArea();
+ if(k.startsWith('r_'))renderRhythm();
+ if(k==='sty_unsure'){const c=$('#c-styles');c&&c.classList.remove('bad')}
+ applyShow()}
+document.addEventListener('click',e=>{
+ const t=e.target;let el;
+ if(el=t.closest('[data-tour]')){const a=el.dataset.tour;if(a==='skip')return endTour();if(a==='prev'){TR.i=Math.max(0,TR.i-1);return showTour()}if(TR.i<TR.list.length-1){TR.i++;showTour()}else endTour();return}
+ if(el=t.closest('[data-chips] .chip')){const box=el.closest('[data-chips]'),k=box.dataset.chips,v=el.dataset.v;
+  if(box.dataset.mode==='m'){let a=Array.isArray(S.f[k])?S.f[k].slice():[];a=a.includes(v)?a.filter(x=>x!==v):a.concat(v);S.f[k]=a}else S.f[k]=String(S.f[k])===v?'':v;
+  paintChips(box);onChange(k);return}
+ if(el=t.closest('[data-rank] .chip')){const box=el.closest('[data-rank]'),k=box.dataset.rank,v=el.dataset.v;let a=Array.isArray(S.f[k])?S.f[k].slice():[];if(a.includes(v))a=a.filter(x=>x!==v);else if(a.length>=3){toast('Three priorities at most. Remove one to add another.');return}else a.push(v);S.f[k]=a;paintRank(box);onChange(k);return}
+ if(el=t.closest('[data-bo]')){const b=S.beds[+el.dataset.b],o=el.dataset.bo;b.opts=b.opts.includes(o)?b.opts.filter(x=>x!==o):b.opts.concat(o);el.setAttribute('aria-pressed',String(b.opts.includes(o)));save();refreshArea();return}
+ if(el=t.closest('[data-ctr]')){const k=el.dataset.ctr;S.c[k]=Math.max(minOf(k),Math.min(20,S.c[k]+(+el.dataset.d)));if(k==='bed')syncBeds();renderProg();save();const nb=$(`[data-ctr="${k}"][data-d="${el.dataset.d}"]`);nb&&!nb.disabled&&nb.focus({preventScroll:true});return}
+ if(el=t.closest('[data-num]')){const k=el.dataset.num;S.f[k]=Math.max(0,Math.min(20,(+S.f[k]||0)+(+el.dataset.d)));renderHouse();save();const c=$('#c-household');c&&c.classList.remove('bad');const nb=$(`[data-num="${k}"][data-d="${el.dataset.d}"]`);nb&&!nb.disabled&&nb.focus({preventScroll:true});return}
+ if(el=t.closest('[data-sty]')){const id=el.dataset.sty,ix=S.sty.indexOf(id);if(ix>-1)S.sty.splice(ix,1);else if(S.sty.length>=3){toast('Your shortlist holds three. Remove one to add another.');return}else{S.sty.push(id);if(S.sty.length===3)toast('Three chosen. A beautiful shortlist.')}
+  $('#c-styles').classList.remove('bad');renderStyles();save();const nb=$(`[data-sty="${id}"]`);nb&&nb.focus({preventScroll:true});return}
+ if(el=t.closest('[data-reg]')){UI.reg=el.dataset.reg;renderStyles();const tb=$(`[data-reg="${UI.reg}"]`);tb&&tb.focus({preventScroll:true});const tabs=$('.tabs');if(tabs&&tabs.getBoundingClientRect().top<64)tabs.scrollIntoView({block:'start'});return}
+ if(el=t.closest('[data-go]')){e.preventDefault();closeDrawer();goto(+el.dataset.go);return}
+ if(el=t.closest('#logoRail')){e.preventDefault();goto(0);return}
+ if(el=t.closest('#menuBtn')){openDrawer('menu');return}
+ if(el=t.closest('[data-act]')){const a=el.dataset.act;
+  if(a==='help')openDrawer('help');
+  if(a==='close')closeDrawer();
+  if(a==='tour'){S.toured=true;save();startTour(TOUR,()=>{S.toured=true;save()})}
+  if(a==='tourx'){if(S.step!==8)goto(8);startTour(XTOUR,()=>{S.xtoured=true;save()})}
+  if(a==='fill'){closeDrawer();if(S.step>=1&&S.step<=7)fillChapter(S.step)}
+  if(a==='clearch')clearChapter(S.step);
+  if(a==='unsel'){S.sty=S.sty.filter(x=>x!==el.dataset.id);renderStyles();save()}
+  if(a==='addMem'){S.mem.push({name:'',rel:'',age:'',needs:'',routine:''});renderMem();save();const ins=document.querySelectorAll('.mem');ins.length&&ins[ins.length-1].querySelector('input').focus()}
+  if(a==='rmMem'){S.mem.splice(+el.dataset.i,1);renderMem();save()}
+  if(a==='pdf')doPdf(el);
+  if(a==='print')window.print();
+  if(a==='copy'){const tx=plainText();(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>toast('Brief copied. Paste it into WhatsApp.'),()=>toast('Copy was blocked here. Use Download PDF instead.'))}
+  if(a==='clear'){if(!el.dataset.armed){el.dataset.armed='1';el.textContent='Tap again to erase every answer';setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.textContent='Clear all answers and start again'}},4000);return}
+   try{localStorage.removeItem(KEY)}catch(e){}start(null,true);toast('All answers cleared.')}
+ }});
+/* WhatsApp: on phones that can share files, send the PDF itself */
+let SHAREOK=false;canShareFile().then(v=>SHAREOK=v);
+document.addEventListener('click',e=>{const a=e.target.closest('#waBtn');if(!a||!SHAREOK)return;e.preventDefault();e.stopImmediatePropagation();(async()=>{try{if(!lastPdf){const d=await buildPdf();if(!d)return}const file=new File([lastPdf],pdfName(),{type:'application/pdf'});await navigator.share({files:[file],text:waMsg(),title:'Client Q&A'});toast('Choose WhatsApp, then our studio contact.')}catch(err){if(err&&err.name!=='AbortError')location.href=waUrl()}})()},true);
+$('#scrim').addEventListener('click',closeDrawer);
+function onInput(e){const t=e.target;
+ if(t.dataset.k){S.f[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;onChange(t.dataset.k)}
+ else if(t.dataset.bk){S.beds[+t.dataset.b][t.dataset.bk]=t.value;save()}
+ else if(t.dataset.mk){S.mem[+t.dataset.m][t.dataset.mk]=t.value;save()}}
+document.addEventListener('input',onInput);document.addEventListener('change',onInput);
+$('#next').addEventListener('click',()=>{const i=S.step;if(i===0)return goto(1);if(check(i)){if(!S.done.includes(i))S.done.push(i);if(CHEER[i])toast(CHEER[i]);goto(i+1)}});
+$('#back').addEventListener('click',()=>goto(Math.max(0,S.step-1)));
+
+function mkRef(){const d=new Date();return 'DNA-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function start(d,fresh){
+ let saved=null;if(!fresh){try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+ const src=(d&&d.f)?d:saved;S=Object.assign(FRESH(),src||{});S.c=Object.assign(FRESH().c,S.c||{});
+ if(!S.f.area_u)S.f.area_u='sq.ft';if(!S.f.pmode)S.f.pmode=PM[0];if(!S.ref)S.ref=mkRef();['done','smp','sty','beds','mem'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+ $('#logoRail').innerHTML=wm();
+ applyBase();$('#stage').innerHTML=STEPS.map(sectionHtml).join('');renderAll();goto(S.step||0);
+ if(!S.toured&&S.step===0)setTimeout(()=>startTour(TOUR,()=>{S.toured=true;save();goto(0)}),900)}
+try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>S)}catch(e){}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.ready)hot.ready(d=>start(d));else start(hot&&hot.data);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" async></script>
+</body>
+</html>
